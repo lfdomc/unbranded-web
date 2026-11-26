@@ -1,0 +1,94 @@
+.plans .section__head { max-width: 1280px; }
+
+.plans__stack {
+  max-width: 1280px;
+  margin-inline: auto;
+  display: grid;
+  gap: 4vh;
+}
+
+.plan {
+  position: sticky;
+  top: calc(var(--nav-h) + 1.5rem + var(--i) * 1.75rem);
+  z-index: calc(var(--i) + 1);
+}
+
+.plan__sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height: min(76vh, 640px);
+  background: linear-gradient(160deg, #13282a 0%, #0b1415 70%);
+  border: 1px solid var(--c-border);
+  overflow: hidden;
+  transform-origin: 50% 0%;
+  will-change: transform;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.35);
+}
+.plan__shade {
+  position: absolute;
+  inset: 0;
+  background: #07090b;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.plan__info {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  padding: clamp(1.75rem, 4vw, 4rem);
+}
+.plan__info .btn { justify-self: start; margin-top: 0.5rem; }
+.plan__badge {
+  justify-self: start;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+.plan__name { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 0.95; }
+.plan__pitch { font-family: var(--f-display); font-style: italic; font-size: clamp(1.1rem, 1.5vw, 1.4rem); color: var(--c-ink); max-width: 34ch; }
+.plan__features { display: grid; gap: 0.6rem; color: var(--c-ink-muted); }
+.plan__features li { display: flex; gap: 0.75rem; align-items: baseline; }
+.plan__features li::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 2px;
+  background: var(--c-accent);
+  transform: translateY(-0.3em);
+}
+
+/* Escena del plan */
+.plan__art {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  border-left: 1px solid var(--c-border);
+}
+
+.plan__stat {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+  display: grid;
+  justify-items: end;
+  line-height: 1;
+  pointer-events: none;
+}
+.plan__count {
+  font-size: clamp(4rem, 8vw, 7.5rem);
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink);
+  text-shadow: 0 4px 30px rgba(7, 9, 11, 0.85), 0 2px 6px rgba(7, 9, 11, 0.6);
+}
+.plan__stat-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #f5f5f5; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
+
+@media (max-width: 899px) {
+  .plan__sheet { grid-template-columns: 1fr; min-height: 0; }
+  .plan__art { order: -1; border-left: 0; border-bottom: 1px solid var(--c-border); min-height: 320px; }
+  .plan { position: relative; top: 0; }
+}

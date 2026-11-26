@@ -1,0 +1,72 @@
+.ring { overflow: hidden; }
+.ring__head { text-align: center; justify-items: center; }
+
+.ring__stage {
+  position: relative;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* Fallback: grilla */
+.ring__cyl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.ring__tile {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.6rem;
+  min-height: 180px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid var(--c-border);
+  background: rgba(16, 31, 32, 0.7);
+}
+.ring__tile[aria-hidden="true"] { display: none; }
+.ring__tile { color: #f5f5f5; }
+.ring__name { font-size: clamp(1.8rem, 2.6vw, 2.6rem); line-height: 1; }
+.ring__note { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #a7b5b4; }
+.ring__tile img { max-width: 70%; max-height: 90px; object-fit: contain; }
+
+/* Cilindro 3D */
+.ring__stage.is-3d {
+  height: clamp(320px, 42vw, 440px);
+  perspective: 1600px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.ring__stage.is-3d:active { cursor: grabbing; }
+.ring__stage.is-3d .ring__cyl {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+.ring__stage.is-3d .ring__tile {
+  display: grid;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(200px, 22vw, 290px);
+  height: clamp(240px, 26vw, 340px);
+  margin-left: calc(clamp(200px, 22vw, 290px) / -2);
+  margin-top: calc(clamp(240px, 26vw, 340px) / -2);
+  backface-visibility: hidden;
+  background:
+    linear-gradient(180deg, rgba(24, 46, 48, 0.94), rgba(9, 16, 17, 0.94));
+}
+.ring__stage.is-3d .ring__tile::before {
+  content: "@";
+  position: absolute;
+  top: 1rem; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--c-accent);
+}

@@ -1,0 +1,76 @@
+.closing {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--nav-h) var(--pad);
+  overflow: hidden;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+.closing__phone { color: var(--c-accent-ink); }
+.closing.is-anim { background: transparent; }
+
+.closing__disc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160vmax;
+  height: 160vmax;
+  margin: -80vmax 0 0 -80vmax;
+  border-radius: 50%;
+  background: var(--c-accent);
+  display: none;
+}
+/* Micrófono de estudio: de su rejilla nace el globo */
+.closing__mic {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: min(70vh, 620px);
+  aspect-ratio: 300 / 540;
+  transform: translate(-50%, -42%);
+  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.55));
+}
+.closing.is-anim .closing__mic { display: block; }
+.closing__mic svg { width: 100%; height: 100%; display: block; }
+.closing__wave {
+  position: absolute;
+  left: 50%;
+  top: 17.8%;
+  width: 40%;
+  aspect-ratio: 1;
+  margin-left: -20%;
+  margin-top: -20%;
+  border-radius: 50%;
+  border: 2px solid var(--c-accent);
+  opacity: 0;
+}
+
+/* Cola del globo de conversación */
+.closing__tail {
+  position: absolute;
+  left: 18%;
+  bottom: 4%;
+  width: 22%;
+  height: 22%;
+  background: var(--c-accent);
+  clip-path: polygon(0% 100%, 70% 0%, 100% 30%);
+}
+.closing.is-anim .closing__disc { display: block; }
+
+.closing__inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3rem;
+  text-align: center;
+}
+.closing__title { font-size: clamp(3rem, 9vw, 9rem); line-height: 0.98; letter-spacing: -0.035em; }
+.closing__line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.closing__line-inner { display: inline-block; }
+.closing__line:nth-child(2) { font-style: italic; }
+
+.closing__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; }
+.closing__phone { font-weight: 600; font-variant-numeric: tabular-nums; border-bottom: 1px solid currentColor; padding-bottom: 0.15rem; }

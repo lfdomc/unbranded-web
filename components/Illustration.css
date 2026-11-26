@@ -1,0 +1,18 @@
+.ill {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ill__s,
+.ill__a {
+  fill: none;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+.ill__s { stroke: var(--ill-ink, var(--c-ink)); stroke-width: var(--ill-w, 2px); }
+.ill__a { stroke: var(--c-accent); stroke-width: calc(var(--ill-w, 2px) * 1.6); }
+.ill__f { fill: var(--c-accent); stroke: none; }

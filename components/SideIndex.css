@@ -1,0 +1,35 @@
+.sideindex {
+  position: fixed;
+  left: calc(var(--pad) * 0.6);
+  top: 50%;
+  z-index: 40;
+  transform: translateY(-50%);
+}
+.sideindex ol { display: grid; gap: 0.9rem; }
+.sideindex a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-block: 0.15rem;
+}
+.sideindex__tick {
+  width: 4px; height: 4px;
+  background: var(--c-ink-muted);
+  transition: width 500ms var(--ease-out), background-color 300ms;
+}
+.sideindex__label {
+  padding: 0.25rem 0.5rem;
+  background: rgba(7, 9, 11, 0.85);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+}
+.sideindex li.is-active .sideindex__tick { width: 1.1rem; height: 2px; background: var(--c-accent); }
+.sideindex a:hover .sideindex__label,
+.sideindex a:focus-visible .sideindex__label { opacity: 1; transform: none; }
+
+@media (max-width: 1100px) { .sideindex { display: none; } }

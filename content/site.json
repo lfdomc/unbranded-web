@@ -1,0 +1,494 @@
+{
+  "site": {
+    "name": "Unbranded Media & Marketing",
+    "shortName": "Unbranded",
+    "url": "https://unbranded-media-marketing.vercel.app",
+    "lang": "es",
+    "locale": "es_CR",
+    "title": "Unbranded Media & Marketing | Estrategia, producción audiovisual y publicidad digital en Costa Rica",
+    "titleTemplate": "%s | Unbranded Media & Marketing",
+    "description": "Agencia de estrategia digital, producción audiovisual, redes sociales y publicidad en Meta, TikTok y Google Ads en Costa Rica. Con Unbranded Intelligence ves qué anuncio termina en venta.",
+    "keywords": [
+      "agencia de marketing Costa Rica",
+      "estrategia digital",
+      "producción audiovisual",
+      "manejo de redes sociales",
+      "publicidad en Meta Ads",
+      "Google Ads Costa Rica",
+      "TikTok Ads",
+      "agencia creativa",
+      "reels para marcas",
+      "trazabilidad de ventas"
+    ],
+    "ogImage": "/og-image.jpg",
+    "ogImageAlt": "Unbranded Media & Marketing. Unbranded, Unmatched.",
+    "themeColor": "#07090B",
+    "areaServed": "Costa Rica",
+    "foundingCountry": "CR",
+    "googleAnalyticsId": ""
+  },
+  "contact": {
+    "whatsapp": "50683031289",
+    "whatsappDisplay": "+506 8303-1289",
+    "defaultMessage": "Hola Unbranded, quiero hablar de mi marca.",
+    "email": "",
+    "instagram": "",
+    "tiktok": "",
+    "facebook": "",
+    "linkedin": ""
+  },
+  "design": {
+    "reading": "Landing de agencia creativa para dueños de marca en Costa Rica, con lenguaje de museo contemporáneo: los objetos del oficio (pluma de diseño, cámara, feed, megáfono, datos) dibujados como esculturas de línea, sobre la paleta original de la marca.",
+    "dials": {
+      "variance": 9,
+      "motion": 9,
+      "density": 3
+    },
+    "theme": {
+      "colors": {
+        "bg": "#07090B",
+        "surface": "#101F20",
+        "surface2": "#0C1516",
+        "ink": "#F5F5F5",
+        "inkMuted": "#A7B5B4",
+        "accent": "#7DE2D2",
+        "accentInk": "#101216",
+        "border": "rgba(245,245,245,0.12)"
+      },
+      "fonts": {
+        "display": "'Bodoni Moda Variable', 'Bodoni 72', Didot, serif",
+        "body": "'Archivo Variable', 'Helvetica Neue', Arial, sans-serif"
+      }
+    },
+    "motion": {
+      "smoothScroll": true,
+      "silhouetteTurns": 1.5
+    }
+  },
+  "nav": [
+    {
+      "label": "Servicios",
+      "href": "/#servicios"
+    },
+    {
+      "label": "Proyectos",
+      "href": "/#proyectos"
+    },
+    {
+      "label": "Intelligence",
+      "href": "/#intelligence"
+    },
+    {
+      "label": "Planes",
+      "href": "/#planes"
+    }
+  ],
+  "ctas": {
+    "talk": "Hablemos",
+    "quotePlan": "Cotizar plan",
+    "seeProjects": "Ver proyectos",
+    "seeService": "Ver servicio"
+  },
+  "hero": {
+    "id": "inicio",
+    "indexLabel": "Inicio",
+    "bg": {
+      "c1": "#0f4a46",
+      "c2": "#101F20",
+      "object": "none"
+    },
+    "titleLines": [
+      "Unbranded",
+      "Unmatched."
+    ],
+    "subtitle": "Estrategia, creatividad y performance para marcas que se niegan a parecerse a otras.",
+    "pillars": [
+      "Estrategia",
+      "Creatividad",
+      "Performance",
+      "Intelligence"
+    ],
+    "aside": "Agencia de marketing en Costa Rica. Pensamos la estrategia, producimos la imagen y medimos qué anuncio termina en venta.",
+    "waMessage": "Hola Unbranded, quiero hablar de mi marca."
+  },
+  "manifesto": {
+    "id": "manifiesto",
+    "indexLabel": "Manifiesto",
+    "bg": {
+      "c1": "#123049",
+      "c2": "#0b2a2c",
+      "object": "none"
+    },
+    "text": "Una marca sin voz es solo un logo. Nosotros construimos la estrategia, producimos la imagen, pautamos con criterio y seguimos cada consulta hasta la venta.",
+    "signature": "Unbranded Media & Marketing"
+  },
+  "services": {
+    "id": "servicios",
+    "indexLabel": "Servicios",
+    "bg": {
+      "c1": "#0f4a46",
+      "c2": "#07090B",
+      "object": "none"
+    },
+    "title": "Cinco disciplinas, una sola voz",
+    "intro": "Cada servicio funciona solo, pero rinde más cuando se conecta con los demás.",
+    "items": [
+      {
+        "slug": "estrategia-digital",
+        "name": "Estrategia digital",
+        "short": "Definimos a quién le hablás, qué le decís y en qué canal.",
+        "description": "Antes de publicar o pautar, ordenamos la marca: audiencias, mensajes y canales. El resultado es un plan de campaña con calendario, listo para ejecutar y medir.",
+        "deliverables": [
+          "Definición de audiencias",
+          "Mensajes clave por audiencia",
+          "Selección de canales",
+          "Plan de campaña",
+          "Calendario de contenido"
+        ],
+        "seoTitle": "Estrategia digital para marcas en Costa Rica",
+        "seoDescription": "Definimos audiencias, mensajes y canales para tu marca, con plan de campaña y calendario. Agencia de estrategia digital en Costa Rica.",
+        "waMessage": "Hola Unbranded, quiero una estrategia digital para mi marca.",
+        "illustration": "pen",
+        "device": "monitor",
+        "tone": "dark"
+      },
+      {
+        "slug": "produccion-audiovisual",
+        "name": "Producción audiovisual",
+        "short": "Ideación, rodaje y edición para redes y campañas.",
+        "description": "Producimos reels, fotografía y video pensados para el canal donde se van a ver. Nos encargamos de la idea, el día de rodaje y la edición final.",
+        "deliverables": [
+          "Ideación y guion",
+          "Días de producción",
+          "Reels y video",
+          "Fotografía",
+          "Edición y entrega por formato"
+        ],
+        "seoTitle": "Producción audiovisual y reels para marcas en Costa Rica",
+        "seoDescription": "Ideación, rodaje y edición de reels, fotografía y video para redes sociales y campañas publicitarias en Costa Rica.",
+        "waMessage": "Hola Unbranded, quiero cotizar producción audiovisual.",
+        "illustration": "camera",
+        "device": "cinema",
+        "tone": "light-gray"
+      },
+      {
+        "slug": "redes-sociales-y-diseno",
+        "name": "Redes sociales y diseño",
+        "short": "Diseño, copy y programación de publicaciones.",
+        "description": "Diseñamos posts, carruseles e historias con una línea visual reconocible, escribimos el copy y dejamos todo programado según el calendario.",
+        "deliverables": [
+          "Posts y carruseles",
+          "Historias",
+          "Copywriting",
+          "Línea gráfica",
+          "Programación de publicaciones"
+        ],
+        "seoTitle": "Manejo de redes sociales y diseño gráfico en Costa Rica",
+        "seoDescription": "Diseño de posts, carruseles e historias, copywriting y programación de publicaciones para marcas en Costa Rica.",
+        "waMessage": "Hola Unbranded, quiero ayuda con mis redes sociales.",
+        "illustration": "phone",
+        "device": "phone",
+        "tone": "deep-green"
+      },
+      {
+        "slug": "publicidad-digital",
+        "name": "Publicidad digital",
+        "short": "Anuncios en Meta, TikTok y Google Ads enfocados en consultas.",
+        "description": "Creamos y optimizamos campañas en Meta, TikTok y Google Ads (SEM) con un objetivo claro: generar consultas de clientes reales, no solo alcance.",
+        "deliverables": [
+          "Campañas en Meta Ads",
+          "Campañas en TikTok Ads",
+          "Google Ads (SEM)",
+          "Optimización continua",
+          "Enfoque en generación de leads"
+        ],
+        "seoTitle": "Publicidad en Meta Ads, TikTok Ads y Google Ads en Costa Rica",
+        "seoDescription": "Creación y optimización de anuncios en Meta, TikTok y Google Ads (SEM) enfocados en generar consultas para tu negocio en Costa Rica.",
+        "waMessage": "Hola Unbranded, quiero pautar en redes y Google.",
+        "illustration": "megaphone",
+        "device": "tv",
+        "tone": "graphite"
+      },
+      {
+        "slug": "unbranded-intelligence",
+        "name": "Unbranded Intelligence",
+        "short": "Ves qué anuncio genera consultas y cuál termina en venta.",
+        "description": "Conectamos tus fuentes de datos para seguir el recorrido completo: anuncio, visita, consulta, seguimiento y venta. Con esos tableros decidís qué anuncio ajustar y cuál financiar.",
+        "deliverables": [
+          "Conexión de fuentes",
+          "Tableros de inversión, consultas y ventas",
+          "Seguimiento hasta CRM",
+          "Recomendaciones de pauta"
+        ],
+        "seoTitle": "Unbranded Intelligence: trazabilidad de anuncios a ventas",
+        "seoDescription": "Seguimiento de anuncios hasta la venta: tableros de inversión, consultas y ventas registradas en CRM para decidir qué anuncios financiar.",
+        "waMessage": "Hola Unbranded, quiero saber más de Unbranded Intelligence.",
+        "illustration": "chart",
+        "device": "laptop",
+        "tone": "light-mint"
+      }
+    ]
+  },
+  "projects": {
+    "id": "proyectos",
+    "indexLabel": "Proyectos",
+    "bg": {
+      "c1": "#1a3d3a",
+      "c2": "#0c1a2a",
+      "object": "clapper"
+    },
+    "title": "Obra reciente",
+    "intro": "Contenido hecho para venderse en el punto exacto donde la gente decide.",
+    "items": [
+      {
+        "slug": "la-barra",
+        "client": "La Barra",
+        "title": "La noche en primer plano",
+        "summary": "Contenido que muestra los cócteles, el servicio y el ambiente de los eventos de un bar de coctelería.",
+        "tags": [
+          "Producción audiovisual",
+          "Redes sociales"
+        ],
+        "image": "",
+        "imageAlt": "Composición para el proyecto La Barra",
+        "illustration": "cocktail"
+      },
+      {
+        "slug": "kntina",
+        "client": "Kntina (Guaro Cantina)",
+        "title": "Del anaquel a la pantalla",
+        "summary": "Videos realizados para AMPM, Fresh Market y PriceSmart.",
+        "tags": [
+          "Producción audiovisual",
+          "Retail"
+        ],
+        "image": "",
+        "imageAlt": "Composición para el proyecto Kntina",
+        "illustration": "bottle"
+      },
+      {
+        "slug": "tu-marca",
+        "client": "Tu marca",
+        "title": "La próxima pieza",
+        "summary": "Este espacio está reservado para la siguiente marca que decida no pasar desapercibida.",
+        "tags": [
+          "Próximo proyecto"
+        ],
+        "image": "",
+        "imageAlt": "Ilustración de un teléfono con un feed nuevo",
+        "isCta": true,
+        "illustration": "phone"
+      }
+    ],
+    "theme": "light"
+  },
+  "intelligence": {
+    "id": "intelligence",
+    "indexLabel": "Intelligence",
+    "bg": {
+      "c1": "#13355a",
+      "c2": "#101F20",
+      "object": "none"
+    },
+    "title": "Del anuncio a la venta, sin adivinar",
+    "intro": "Unbranded Intelligence muestra qué anuncios generan consultas y cuáles se pueden ligar a una venta registrada.",
+    "stages": [
+      {
+        "name": "Anuncio",
+        "detail": "Meta, Google, TikTok"
+      },
+      {
+        "name": "Visita",
+        "detail": "Sitio web, landing"
+      },
+      {
+        "name": "Consulta",
+        "detail": "Formulario, WhatsApp"
+      },
+      {
+        "name": "Seguimiento",
+        "detail": "Calificación, CRM"
+      },
+      {
+        "name": "Venta",
+        "detail": "Conversión, ingreso"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Conectamos tus fuentes",
+        "text": "Anuncios, sitio, WhatsApp y CRM hablan el mismo idioma."
+      },
+      {
+        "title": "Te mostramos tableros",
+        "text": "Inversión, consultas y ventas en un solo lugar."
+      },
+      {
+        "title": "Decidís con datos",
+        "text": "Ajustás o financiás cada anuncio según lo que vende."
+      }
+    ],
+    "disclaimer": "Visualización conceptual. La atribución depende de las integraciones disponibles y de la calidad de los datos."
+  },
+  "clients": {
+    "id": "clientes",
+    "indexLabel": "Clientes",
+    "bg": {
+      "c1": "#0f4a46",
+      "c2": "#0c1516",
+      "object": "bubble"
+    },
+    "title": "Marcas que ya suenan",
+    "intro": "Arrastrá el carrusel o seguí bajando.",
+    "items": [
+      {
+        "name": "La Barra",
+        "note": "Coctelería y eventos",
+        "logo": ""
+      },
+      {
+        "name": "Kntina",
+        "note": "Guaro Cantina",
+        "logo": ""
+      },
+      {
+        "name": "AMPM",
+        "note": "Videos para Kntina",
+        "logo": ""
+      },
+      {
+        "name": "Fresh Market",
+        "note": "Videos para Kntina",
+        "logo": ""
+      },
+      {
+        "name": "PriceSmart",
+        "note": "Videos para Kntina",
+        "logo": ""
+      }
+    ],
+    "theme": "light"
+  },
+  "plans": {
+    "id": "planes",
+    "indexLabel": "Planes",
+    "bg": {
+      "c1": "#101F20",
+      "c2": "#123049",
+      "object": "calendar"
+    },
+    "title": "Planes mensuales",
+    "intro": "La inversión en pauta se cotiza aparte.",
+    "items": [
+      {
+        "name": "Presencia",
+        "pitch": "Para marcas que necesitan aparecer con constancia y buena imagen.",
+        "posts": 8,
+        "features": [
+          "8 publicaciones al mes: 2 reels, 2 carruseles y 4 posts",
+          "4 historias",
+          "1 día de producción",
+          "Estrategia, diseño, copy y programación"
+        ],
+        "waMessage": "Hola Unbranded, quiero cotizar el plan Presencia.",
+        "mix": {
+          "reels": 2,
+          "carousels": 2,
+          "posts": 4
+        },
+        "scene": "moodboard"
+      },
+      {
+        "name": "Crecimiento",
+        "pitch": "Para marcas listas para pautar y medir cada mes.",
+        "posts": 12,
+        "features": [
+          "12 publicaciones al mes: 4 reels, 4 carruseles y 4 posts",
+          "8 historias",
+          "1 día de producción",
+          "Gestión de Meta Ads",
+          "Reporte mensual"
+        ],
+        "waMessage": "Hola Unbranded, quiero cotizar el plan Crecimiento.",
+        "mix": {
+          "reels": 4,
+          "carousels": 4,
+          "posts": 4
+        },
+        "scene": "billboard"
+      },
+      {
+        "name": "Performance",
+        "pitch": "Para marcas que quieren ligar cada anuncio con una venta.",
+        "posts": 16,
+        "badge": "El más completo",
+        "features": [
+          "16 publicaciones al mes: 6 reels, 5 carruseles y 5 posts",
+          "12 historias",
+          "2 días de producción",
+          "Gestión de Meta Ads y Google Ads (SEM)",
+          "Unbranded Intelligence: consultas seguidas hasta ventas en CRM"
+        ],
+        "waMessage": "Hola Unbranded, quiero cotizar el plan Performance.",
+        "mix": {
+          "reels": 6,
+          "carousels": 5,
+          "posts": 5
+        },
+        "scene": "dartboard"
+      }
+    ]
+  },
+  "faq": {
+    "id": "preguntas",
+    "indexLabel": "Preguntas",
+    "bg": {
+      "c1": "#0b2a2c",
+      "c2": "#07090B",
+      "object": "phone"
+    },
+    "title": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿La inversión en anuncios está incluida en los planes?",
+        "a": "No. Los planes cubren estrategia, contenido, producción y gestión. La inversión en pauta se cotiza aparte según tus objetivos."
+      },
+      {
+        "q": "¿En qué plataformas de publicidad trabajan?",
+        "a": "Creamos y optimizamos campañas en Meta (Facebook e Instagram), TikTok y Google Ads (SEM), enfocadas en generar consultas."
+      },
+      {
+        "q": "¿Qué es Unbranded Intelligence?",
+        "a": "Es nuestro seguimiento del recorrido completo: anuncio, visita, consulta, seguimiento y venta. Te muestra qué anuncios generan consultas y cuáles se pueden ligar a una venta registrada en tu CRM."
+      },
+      {
+        "q": "¿Producen el contenido ustedes?",
+        "a": "Sí. Hacemos la ideación, el rodaje y la edición de reels, fotografía y video. Los planes incluyen uno o dos días de producción al mes."
+      },
+      {
+        "q": "¿Cómo empezamos?",
+        "a": "Escribinos por WhatsApp, contanos de tu marca y te recomendamos el plan o servicio que encaja."
+      }
+    ],
+    "theme": "light"
+  },
+  "closing": {
+    "id": "hablemos",
+    "indexLabel": "Hablemos",
+    "bg": {
+      "c1": "#2a7a70",
+      "c2": "#0f4a46",
+      "object": "none"
+    },
+    "titleLines": [
+      "Tu marca tiene voz.",
+      "Que se escuche."
+    ],
+    "waMessage": "Hola Unbranded, quiero que mi marca se escuche."
+  },
+  "footer": {
+    "line": "Unbranded, Unmatched.",
+    "credit": "Created by Auromtec",
+    "creditUrl": "https://www.auromtec.com/"
+  }
+}
