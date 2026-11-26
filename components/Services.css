@@ -109,7 +109,9 @@
 }
 
 @media (max-width: 899px) {
-  .svc__panel { grid-template-columns: 1fr; min-height: 0; }
+  .svc { padding-top: 3.5rem; }
+  .svc__world { padding-bottom: 3rem; gap: 1rem; }
+  .svc__panel { grid-template-columns: 1fr; min-height: 0; padding: 1.75rem 1.25rem; gap: 1.5rem; }
   .svc__device { max-width: 340px; order: -1; justify-self: start; }
   .svc__device--phone { max-width: 150px; }
 }

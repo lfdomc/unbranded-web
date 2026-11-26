@@ -60,6 +60,10 @@ export default function Projects() {
 
       return () => wrap.classList.remove("is-pinned");
     });
+    // Móvil: obras apiladas, todo visible (limpia restos de la versión de escritorio).
+    mm.add("(max-width: 899px)", () => {
+      gsap.set(el.querySelectorAll(".proj__reveal, .proj__media, .proj__visual, .proj__track"), { clearProps: "all" });
+    });
     return () => mm.revert();
   }, []);
 

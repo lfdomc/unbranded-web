@@ -56,6 +56,6 @@
 /* Móvil: foco más pequeño y contenido más abajo para que no tape los títulos */
 @media (max-width: 899px) {
   .flood__spot { width: 74px; top: calc(var(--nav-h) + 0.5rem); }
-  .theme-light .proj__wrap, .proj__wrap.theme-light { padding-top: clamp(10rem, 30vw, 12rem); }
-  .theme-light.section { padding-top: calc(clamp(6rem, 14vh, 10rem) + 4.5rem); }
+  .theme-light .proj__wrap, .proj__wrap.theme-light { padding-top: calc(var(--nav-h) + 5.5rem); padding-bottom: 3rem; }
+  .theme-light.section, .faq.theme-light { padding-top: calc(var(--nav-h) + 5.5rem); }
 }

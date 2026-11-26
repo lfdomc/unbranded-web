@@ -96,3 +96,9 @@
 /* Escenas sobre gris claro: cifra y etiqueta en carbón */
 .plan__count { color: #1d2022; text-shadow: none; }
 .plan__stat-label { color: #3a3f42; text-shadow: none; }
+
+@media (max-width: 767px) {
+  .plans__stack { gap: 1.25rem; }
+  .plan__info { padding: 1.5rem 1.25rem; gap: 0.9rem; }
+  .plan__art { min-height: 260px; }
+}

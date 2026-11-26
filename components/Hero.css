@@ -136,6 +136,11 @@
 }
 
 @media (max-width: 767px) {
+  .hero { min-height: 88dvh; padding-bottom: 2.5rem; }
+  /* Menos texto en móvil: el párrafo lateral y la línea superior se ocultan
+     (la línea queda disponible para buscadores y lectores de pantalla). */
+  .hero__aside { display: none; }
+  .hero__kicker { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hero__inner {
     grid-template-columns: 1fr;
     grid-template-areas: "title" "sub" "ctas" "aside";

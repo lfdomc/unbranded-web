@@ -202,3 +202,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Móvil: ritmo más compacto entre secciones ---------- */
+@media (max-width: 767px) {
+  .section { padding-block: clamp(3.5rem, 12vw, 4.5rem); }
+  .section__head { margin-bottom: 2rem; gap: 0.9rem; }
+  .section__title { font-size: clamp(2.3rem, 10vw, 3rem); }
+}

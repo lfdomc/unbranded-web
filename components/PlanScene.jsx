@@ -151,18 +151,18 @@ function Stopwatch() {
     const big = i % 5 === 0;
     const r1 = big ? 166 : 176;
     ticks.push(
-      <line key={i} x1={cx + Math.sin(a) * r1} y1={cy - Math.cos(a) * r1} x2={cx + Math.sin(a) * 186} y2={cy - Math.cos(a) * 186}
+      <line key={i} x1={(cx + Math.sin(a) * r1).toFixed(2)} y1={(cy - Math.cos(a) * r1).toFixed(2)} x2={(cx + Math.sin(a) * 186).toFixed(2)} y2={(cy - Math.cos(a) * 186).toFixed(2)}
         stroke={CHAR} strokeWidth={big ? 4 : 1.6} />
     );
   }
   const nums = [60, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map((n, i) => {
     const a = (i / 12) * Math.PI * 2;
     return (
-      <text key={n} x={cx + Math.sin(a) * 142} y={cy - Math.cos(a) * 142 + 7} textAnchor="middle" fill={CHAR} fontFamily={SERIF} fontSize="20">{n}</text>
+      <text key={n} x={(cx + Math.sin(a) * 142).toFixed(2)} y={(cy - Math.cos(a) * 142 + 7).toFixed(2)} textAnchor="middle" fill={CHAR} fontFamily={SERIF} fontSize="20">{n}</text>
     );
   });
   const hand = (deg, len, w, c) => (
-    <line x1={cx} y1={cy} x2={cx + Math.sin((deg * Math.PI) / 180) * len} y2={cy - Math.cos((deg * Math.PI) / 180) * len}
+    <line x1={cx} y1={cy} x2={(cx + Math.sin((deg * Math.PI) / 180) * len).toFixed(2)} y2={(cy - Math.cos((deg * Math.PI) / 180) * len).toFixed(2)}
       stroke={c} strokeWidth={w} strokeLinecap="round" />
   );
   return (
@@ -206,7 +206,7 @@ function Stopwatch() {
       {hand(120, 30, 3, CHAR)}
       <text x={cx} y={cy - 60} textAnchor="middle" fill={DUNE} fontFamily={SANS} fontSize="11" fontWeight="700" letterSpacing="3">UNBRANDED</text>
       {/* Arco del tiempo medido */}
-      <path d={`M${cx} ${cy - 120} A120 120 0 0 1 ${cx + 120 * Math.sin(1.9)} ${cy - 120 * Math.cos(1.9)}`} fill="none" stroke={A} strokeWidth="8" opacity="0.55" />
+      <path d={`M${cx} ${cy - 120} A120 120 0 0 1 ${(cx + 120 * Math.sin(1.9)).toFixed(2)} ${(cy - 120 * Math.cos(1.9)).toFixed(2)}`} fill="none" stroke={A} strokeWidth="8" opacity="0.55" />
       {hand(109, 150, 4, A)}
       {hand(-70, 100, 7, CHAR)}
       <circle cx={cx} cy={cy} r="12" fill={CHAR} />

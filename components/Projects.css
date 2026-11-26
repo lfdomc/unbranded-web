@@ -104,10 +104,9 @@
 
 /* Móvil: obras apiladas en vertical (sin carrusel horizontal que se sale de pantalla) */
 @media (max-width: 899px) {
-  .proj__wrap { padding-block: clamp(8rem, 22vw, 10rem) 4rem; }
   .proj__track {
     flex-direction: column;
-    gap: 3rem;
+    gap: 2.25rem;
     overflow: visible;
     scroll-snap-type: none;
   }
