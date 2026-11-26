@@ -396,7 +396,7 @@
           "carousels": 2,
           "posts": 4
         },
-        "scene": "moodboard"
+        "scene": "magazine"
       },
       {
         "name": "Crecimiento",
@@ -415,7 +415,7 @@
           "carousels": 4,
           "posts": 4
         },
-        "scene": "billboard"
+        "scene": "balloon"
       },
       {
         "name": "Performance",
@@ -435,7 +435,7 @@
           "carousels": 5,
           "posts": 5
         },
-        "scene": "dartboard"
+        "scene": "stopwatch"
       }
     ]
   },
