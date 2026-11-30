@@ -39,6 +39,11 @@ export default function Hero() {
   const titleChars = h.titleLines.flatMap((line, li) =>
     Array.from(line.replace(/ /g, "")).map((ch) => ({ ch, accent: li === 1 }))
   );
+  // Móvil: dos pilares por paso (menos pasos, menos tiempo fijado).
+  const pillarPairs = h.pillars.reduce((acc, p, i) => (i % 2 ? acc[acc.length - 1].push(p) : acc.push([p]), acc), []);
+  const maxPair = Math.max(...pillarPairs.map((pr) => pr.join("").length));
+  // Piezas extra (aparecen dentro de la dispersión) si dos palabras usan más letras que el nombre.
+  const extraPieces = Math.max(0, maxPair - titleChars.length);
 
   useEffect(() => {
     const el = ref.current;
@@ -50,9 +55,10 @@ export default function Hero() {
       const title = el.querySelector(".hero__title");
       const real = gsap.utils.toArray(".hero__char", el);
       const morph = gsap.utils.toArray(".hero__mchar", el);
-      const words = gsap.utils.toArray(".hero__stage-word", el).map((w) =>
+      const words = gsap.utils.toArray(isMob ? ".hero__stage-pair" : ".hero__stage-word", el).map((w) =>
         Array.from(w.querySelectorAll(".hero__tchar"))
       );
+      const nReal = real.length;
       const layer = el.querySelector(".hero__morph");
       el.classList.add("is-morph");
 
@@ -62,7 +68,9 @@ export default function Hero() {
         const fs = parseFloat(getComputedStyle(title).fontSize);
         m.base = fs;
         layer.style.fontSize = `${fs}px`;
-        m.start = real.map((c) => offsetIn(c, el));
+        const starts = real.map((c) => offsetIn(c, el));
+        const mid = starts[Math.floor(starts.length / 2)];
+        m.start = morph.map((_, i) => starts[i] || mid);
         m.targets = words.map((chars) => chars.map((c) => offsetIn(c, el)));
         m.scales = words.map((chars) => (chars[0] ? parseFloat(getComputedStyle(chars[0]).fontSize) / fs : 1));
       };
@@ -98,7 +106,7 @@ export default function Hero() {
         scrollTrigger: {
           trigger: el,
           start: "top top",
-          end: isMob ? "+=230%" : "+=320%",
+          end: isMob ? "+=150%" : "+=320%",
           pin: true,
           scrub: 0.8,
           anticipatePin: 1,
@@ -112,7 +120,7 @@ export default function Hero() {
       // 1. El nombre se desarma.
       tl.fromTo(
         morph,
-        { x: (i) => m.start[i].x, y: (i) => m.start[i].y, rotation: 0, rotationX: 0, scale: 1, opacity: 1, filter: "blur(0px)" },
+        { x: (i) => m.start[i].x, y: (i) => m.start[i].y, rotation: 0, rotationX: 0, scale: 1, opacity: (i) => (i < nReal ? 1 : 0), filter: "blur(0px)" },
         { ...scatter(0), duration: 1, stagger: { each: 0.01, from: "center" } },
         0.01
       )
@@ -124,9 +132,13 @@ export default function Hero() {
       words.forEach((chars, k) => {
         const at = 1.15 + k * 2;
         const word = chars.map((c) => c.textContent);
+        // Patrón del logo: primera palabra en blanco, segunda en menta.
+        // En móvil (pares) la segunda línea va en menta; en escritorio se alternan las palabras.
+        const firstLen = isMob ? words[k][0].parentElement.textContent.length : word.length;
         morph.forEach((span, i) => {
           if (i < word.length) {
-            tl.set(span, { textContent: word[i], color: "var(--c-ink)" }, at - 0.02);
+            const accent = isMob ? i >= firstLen : k % 2 === 1;
+            tl.set(span, { textContent: word[i], color: accent ? "var(--c-accent)" : "var(--c-ink)" }, at - 0.02);
           }
         });
         const used = morph.slice(0, word.length);
@@ -158,8 +170,8 @@ export default function Hero() {
         gsap.set([".art__ring", ".art__stage"], { clearProps: "transform,opacity" });
         gsap.set(title, { clearProps: "opacity,visibility" });
         morph.forEach((span, i) => {
-          span.textContent = titleChars[i].ch;
-          span.style.color = titleChars[i].accent ? "var(--c-accent)" : "";
+          span.textContent = titleChars[i] ? titleChars[i].ch : "";
+          span.style.color = titleChars[i]?.accent ? "var(--c-accent)" : "";
         });
       };
     });
@@ -209,12 +221,24 @@ export default function Hero() {
             {Array.from(p.toUpperCase()).map((ch, i) => <span className="hero__tchar" key={i}>{ch}</span>)}
           </span>
         ))}
+        {pillarPairs.map((pr) => (
+          <span className="hero__stage-pair display" key={pr.join("-")}>
+            {pr.map((p) => (
+              <span className="hero__pair-line" key={p}>
+                {Array.from(p.toUpperCase()).map((ch, i) => <span className="hero__tchar" key={i}>{ch}</span>)}
+              </span>
+            ))}
+          </span>
+        ))}
       </div>
 
       {/* Piezas móviles: las letras del nombre que viajan y forman cada palabra. */}
       <div className="hero__morph display" aria-hidden="true">
         {titleChars.map((c, i) => (
           <span className="hero__mchar" key={i} style={{ color: c.accent ? "var(--c-accent)" : undefined }}>{c.ch}</span>
+        ))}
+        {Array.from({ length: extraPieces }).map((_, i) => (
+          <span className="hero__mchar" key={`x${i}`} />
         ))}
         <span className="hero__stage-line" />
       </div>
