@@ -5,6 +5,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { site, waLink, bgAttrs } from "@/lib/site";
 import Device, { GEOMETRY } from "./Device";
 import Floaters from "./Floaters";
+import { Objects3DDefs } from "./Objects3D";
 import "./Services.css";
 
 const sv = site.services;
@@ -199,6 +200,7 @@ export default function Services() {
 
   return (
     <section ref={ref} id={sv.id} className="svc" {...bgAttrs(sv)}>
+      <Objects3DDefs />
       <div className="svc__stage">
         <div className="svc__world">
           <header className="section__head svc__head svc__intro">
@@ -240,16 +242,13 @@ export default function Services() {
                 </div>
               </div>
               <div className="svc__scene">
-                <Floaters seed={i} />
+                <Floaters device={it.device} seed={i} />
                 {/* Plano de atrás (solo móvil): el nombre gigante */}
                 <span className="svc__ghost" aria-hidden="true">{it.name}</span>
                 <div className={`svc__device svc__device--${it.device}`}>
                   <Device name={it.device} mode="display" />
                 </div>
                 {/* Plano de adelante (solo móvil): entregables flotando */}
-                {it.deliverables.slice(0, 2).map((d, k) => (
-                  <span className={`svc__chip svc__chip--${k}`} data-speed={[1.4, 0.9][k]} aria-hidden="true" key={d}>{d}</span>
-                ))}
               </div>
             </article>
           ))}

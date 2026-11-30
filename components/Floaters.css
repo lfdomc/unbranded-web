@@ -2,36 +2,9 @@
 @media (max-width: 899px) {
   .floaters { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
   .floater { position: absolute; display: block; will-change: transform; }
-  .floater--far { z-index: 0; opacity: 0.55; filter: blur(1.5px); transform: scale(0.72); }
   .floater--mid { z-index: 1; }
-  .floater--near { z-index: 3; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.35)); }
+  .floater--near { z-index: 3; }
 
-  .fl {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    font-family: var(--f-body);
-    font-weight: 700;
-    white-space: nowrap;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-  }
-  .fl svg { width: 55%; height: 55%; fill: currentColor; }
-  .fl--heart { width: 70px; height: 70px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 35% 30%, #ff8aa3, #e8345a 70%); }
-  .fl--pill { padding: 0.5rem 0.85rem; border-radius: 999px; font-size: 0.8rem; background: #fff; color: #101216; }
-  .fl--pill svg { width: 15px; height: 15px; color: #e8345a; }
-  .fl--dark { background: #101216; color: #f2c94c; letter-spacing: 0.08em; }
-  .fl--mint { background: var(--c-accent); color: #101216; }
-  .fl--play { width: 62px; height: 62px; border-radius: 50%; background: #fff; color: #127a6e; }
-  .fl--cursor { width: 40px; height: 40px; background: none; box-shadow: none; color: #101216; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35)); }
-  .fl--cursor svg { width: 100%; height: 100%; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
-  .fl--bubble { padding: 0.6rem 0.9rem; border-radius: 16px 16px 16px 4px; font-size: 0.82rem; background: #fff; color: #101216; }
-  .fl--badge { width: 34px; height: 34px; border-radius: 50%; font-size: 0.9rem; background: #e8345a; color: #fff; border: 3px solid #fff; }
-  .fl--hash { width: 62px; height: 62px; border-radius: 14px; font-family: var(--f-headline); font-weight: 900; font-size: 1.8rem; background: var(--c-accent); color: #101216; }
-  .fl--lens {
-    width: 84px; height: 84px; border-radius: 50%;
-    background:
-      radial-gradient(circle at 38% 34%, rgba(255,255,255,0.55) 0 6%, transparent 7%),
-      radial-gradient(circle, #2a2350 0 28%, #081012 29% 46%, #3b4347 47% 58%, #14181a 59% 100%);
-  }
+  .floater .o3 { width: 100%; height: 100%; display: block; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.35)); }
+  .floater--far { filter: blur(0.6px); opacity: 0.85; }
 }
