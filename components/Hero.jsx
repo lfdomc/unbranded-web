@@ -44,7 +44,9 @@ export default function Hero() {
     const el = ref.current;
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
+    // Escritorio y móvil: en móvil el tramo fijo es más corto y las letras viajan menos.
+    mm.add({ desk: "(prefers-reduced-motion: no-preference) and (min-width: 768px)", mob: "(prefers-reduced-motion: no-preference) and (max-width: 767px)" }, (mctx) => {
+      const isMob = mctx.conditions.mob;
       const title = el.querySelector(".hero__title");
       const real = gsap.utils.toArray(".hero__char", el);
       const morph = gsap.utils.toArray(".hero__mchar", el);
@@ -72,7 +74,7 @@ export default function Hero() {
       const scatter = (phase) => {
         const r = seeded(97 + phase * 131);
         const pts = morph.map(() => ({
-          x: r(0.04, 0.9), y: r(0.12, 0.85), rot: r(-120, 120), rx: r(-70, 70), s: r(0.45, 1.25),
+          x: r(0.04, isMob ? 0.82 : 0.9), y: r(0.14, 0.82), rot: r(-120, 120), rx: r(-70, 70), s: r(0.45, isMob ? 1.1 : 1.25),
         }));
         return {
           x: (i) => pts[i].x * W(),
@@ -96,7 +98,7 @@ export default function Hero() {
         scrollTrigger: {
           trigger: el,
           start: "top top",
-          end: "+=320%",
+          end: isMob ? "+=230%" : "+=320%",
           pin: true,
           scrub: 0.8,
           anticipatePin: 1,

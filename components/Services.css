@@ -147,3 +147,59 @@
     radial-gradient(60% 80% at 78% 50%, rgba(255, 255, 255, 0.06), transparent 70%),
     linear-gradient(160deg, #2c3033 0%, #141618 100%);
 }
+
+/* ---------- Portada móvil: zoom dentro del aparato ---------- */
+.svc__cover { display: none; }
+@media (max-width: 899px) {
+  .svc__panel { overflow: clip; padding: 0; gap: 0; border: 0; margin-inline: calc(var(--pad) * -1); }
+  .svc__panel .svc__content { padding: 2rem 1.25rem 2.5rem; }
+  .svc__panel .svc__device { display: none; }
+
+  .svc__cover { display: block; position: relative; height: 230svh; }
+  .svc__cover-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    background:
+      radial-gradient(70% 45% at 50% 45%, rgba(125, 226, 210, 0.12), transparent 70%),
+      #07090b;
+  }
+  .svc__cover-device {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 22%;
+    height: 50%;
+    will-change: transform;
+  }
+  .svc__cover-device svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6)); }
+  .svc__cover .dev__glass, .svc__cover .dev__blade { display: none; }
+
+  .svc__cover-screen {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: end;
+    padding: calc(var(--nav-h) + 1rem) 1.25rem 3rem;
+    background: inherit;
+    clip-path: inset(50% 50% 50% 50%);
+  }
+  .svc__cover-label { display: grid; gap: 0.75rem; overflow: hidden; }
+  .svc__cover-name {
+    font-family: var(--f-headline);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 13vw, 3.8rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .svc__cover-short { font-family: var(--f-display); font-style: italic; font-size: 1.15rem; line-height: 1.3; max-width: 26ch; }
+
+  /* Fondo de la pantalla según el tono del servicio */
+  .svc__cover--dark .svc__cover-screen { background: linear-gradient(160deg, #15292b, #0b1415); color: #f5f5f5; }
+  .svc__cover--light-gray .svc__cover-screen { background: linear-gradient(160deg, #eceff0, #cdd3d4); color: #101416; }
+  .svc__cover--deep-green .svc__cover-screen { background: linear-gradient(160deg, #0f3d37, #06201c); color: #f5f5f5; }
+  .svc__cover--graphite .svc__cover-screen { background: linear-gradient(160deg, #2c3033, #141618); color: #f5f5f5; }
+  .svc__cover--light-mint .svc__cover-screen { background: linear-gradient(160deg, #eef8f6, #d3ebe6); color: #101416; }
+}

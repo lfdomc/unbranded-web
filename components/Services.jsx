@@ -156,12 +156,72 @@ export default function Services() {
       };
     });
 
+    // Móvil: un aparato por pantalla. Al hacer scroll la vista entra en su
+    // pantalla (o lente) hasta que el servicio la llena; luego sigue el contenido.
     mm.add("(prefers-reduced-motion: no-preference) and (max-width: 899px)", () => {
-      gsap.utils.toArray(".svc__panel", el).forEach((p) => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: p, start: "top 92%", end: "top 30%", scrub: 0.6 } });
-        tl.fromTo(p, { clipPath: "inset(20% 30% 20% 30% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power2.inOut" }, 0)
-          .fromTo(p.querySelector(".svc__device"), { scale: 0.85, y: 30 }, { scale: 1, y: 0, ease: "power2.out" }, 0.2);
+      const covers = gsap.utils.toArray(".svc__cover", el);
+      covers.forEach((cover) => {
+        const pin = cover.querySelector(".svc__cover-pin");
+        const dev = cover.querySelector(".svc__cover-device");
+        const screen = cover.querySelector(".svc__cover-screen");
+        const label = cover.querySelectorAll(".svc__cover-label > *");
+        const name = cover.dataset.device;
+        const win = GEOMETRY[name].win;
+        const [vw, vh] = GEOMETRY[name].vb;
+        const r = windowRect(win);
+        // Geometría sin transformaciones (se recalcula en cada refresh).
+        const g = {};
+        const measure = () => {
+          const W = pin.clientWidth;
+          const H = pin.clientHeight;
+          const s0 = Math.min(dev.offsetWidth / vw, dev.offsetHeight / vh);
+          const ox = dev.offsetLeft + (dev.offsetWidth - vw * s0) / 2;
+          const oy = dev.offsetTop + (dev.offsetHeight - vh * s0) / 2;
+          g.wx = ox + r.x * s0; g.wy = oy + r.y * s0; g.ww = r.w * s0; g.wh = r.h * s0;
+          g.cx = g.wx + g.ww / 2; g.cy = g.wy + g.wh / 2;
+          g.S = win.type === "circle" ? (Math.hypot(W, H) / g.ww) * 1.05 : Math.max(W / g.ww, H / g.wh) * 1.04;
+          g.W = W; g.H = H; g.rad = (win.type === "circle" ? g.ww / 2 : win.r * s0);
+        };
+        const st = { p: 0 };
+        const render = () => {
+          const k = st.p;
+          const e = k * k * (3 - 2 * k);
+          const s = 1 + (g.S - 1) * e * e;
+          // El aparato crece hacia el centro de su ventana, que se desplaza al centro de la pantalla.
+          const tx = (g.W / 2 - g.cx) * e;
+          const ty = (g.H / 2 - g.cy) * e;
+          dev.style.transformOrigin = `${(g.cx - dev.offsetLeft).toFixed(1)}px ${(g.cy - dev.offsetTop).toFixed(1)}px`;
+          dev.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
+          const w = g.ww * s;
+          const h = g.wh * s;
+          const l = g.cx + tx - w / 2;
+          const t = g.cy + ty - h / 2;
+          const f = (v) => Math.max(0, v).toFixed(1);
+          screen.style.clipPath = `inset(${f(t)}px ${f(g.W - l - w)}px ${f(g.H - t - h)}px ${f(l)}px round ${(g.rad * s * (1 - e)).toFixed(1)}px)`;
+          // La interfaz propia del aparato se funde y queda la portada del servicio.
+          dev.style.opacity = String(1 - Math.min(1, Math.max(0, (k - 0.5) / 0.28)));
+        };
+        measure();
+        render();
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: cover,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+            onRefresh: () => { measure(); render(); },
+          },
+        });
+        tl.fromTo(st, { p: 0 }, { p: 1, duration: 1, ease: "none", onUpdate: render }, 0)
+          .fromTo(label, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.25, stagger: 0.05, ease: "power3.out" }, 0.62);
       });
+      return () => {
+        covers.forEach((c) => {
+          c.querySelector(".svc__cover-device").removeAttribute("style");
+          c.querySelector(".svc__cover-screen").removeAttribute("style");
+        });
+      };
     });
 
     return () => mm.revert();
@@ -195,6 +255,20 @@ export default function Services() {
               key={it.slug}
               aria-labelledby={`svc-${it.slug}`}
             >
+              {/* Portada móvil (decorativa): el aparato y su pantalla que se acerca */}
+              <div className={`svc__cover svc__cover--${it.tone || "dark"}`} data-device={it.device} aria-hidden="true">
+                <div className="svc__cover-pin">
+                  <div className="svc__cover-screen">
+                    <div className="svc__cover-label">
+                      <span className="svc__cover-name">{it.name}</span>
+                      <span className="svc__cover-short">{it.short}</span>
+                    </div>
+                  </div>
+                  <div className={`svc__cover-device svc__cover-device--${it.device}`}>
+                    <Device name={it.device} mode="display" />
+                  </div>
+                </div>
+              </div>
               <div className="svc__content">
                 <h3 id={`svc-${it.slug}`} className="svc__name display">{it.name}</h3>
                 <p className="svc__short">{it.short}</p>

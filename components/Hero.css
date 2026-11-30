@@ -152,5 +152,7 @@
   }
   .hero__line:nth-child(2) { padding-left: 0.4em; }
   .hero__title { font-size: clamp(2.6rem, 13.2vw, 4.2rem); }
+  .hero__stage-word { font-size: clamp(2.2rem, 10.5vw, 3.4rem); }
+  .hero__stage-line { width: 56vw; margin-left: -28vw; bottom: 34%; }
   .hero__aside ul { grid-template-columns: 1fr 1fr; }
 }

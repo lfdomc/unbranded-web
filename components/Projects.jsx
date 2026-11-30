@@ -60,9 +60,50 @@ export default function Projects() {
 
       return () => wrap.classList.remove("is-pinned");
     });
-    // Móvil: obras apiladas, todo visible (limpia restos de la versión de escritorio).
+    // Móvil: mazo de tarjetas que se pasan con el dedo. La activa queda al
+    // frente; las vecinas se asoman más chicas y giradas. La imagen de la
+    // activa se abre con el corte vertical.
     mm.add("(max-width: 899px)", () => {
       gsap.set(el.querySelectorAll(".proj__reveal, .proj__media, .proj__visual, .proj__track"), { clearProps: "all" });
+      const track = el.querySelector(".proj__track");
+      const cards = gsap.utils.toArray(".proj__card", el);
+      const dots = gsap.utils.toArray(".proj__dot", el);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.classList.add("is-deck");
+      let raf = 0;
+      const update = () => {
+        raf = 0;
+        const tr = track.getBoundingClientRect();
+        const center = tr.left + tr.width / 2;
+        let best = 0;
+        let bestD = Infinity;
+        cards.forEach((c, i) => {
+          const r = c.getBoundingClientRect();
+          const d = (r.left + r.width / 2 - center) / r.width;
+          const a = Math.min(1, Math.abs(d));
+          if (!reduce) {
+            c.style.transform = `scale(${(1 - a * 0.1).toFixed(3)}) rotate(${(d * -5).toFixed(2)}deg) translateY(${(a * 18).toFixed(1)}px)`;
+            c.style.opacity = String((1 - a * 0.45).toFixed(3));
+          }
+          if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+        });
+        cards.forEach((c, i) => c.classList.toggle("is-active", i === best));
+        dots.forEach((d, i) => d.classList.toggle("is-active", i === best));
+      };
+      const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+      track.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      update();
+      const go = (i) => cards[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "center", block: "nearest" });
+      const handlers = dots.map((d, i) => { const h = () => go(i); d.addEventListener("click", h); return h; });
+      return () => {
+        track.classList.remove("is-deck");
+        track.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        dots.forEach((d, i) => d.removeEventListener("click", handlers[i]));
+        cards.forEach((c) => { c.style.transform = ""; c.style.opacity = ""; c.classList.remove("is-active"); });
+        if (raf) cancelAnimationFrame(raf);
+      };
     });
     return () => mm.revert();
   }, []);
@@ -105,6 +146,12 @@ export default function Projects() {
           ))}
         </div>
         <div className="proj__progress" aria-hidden><span /></div>
+        <div className="proj__dots" role="group" aria-label="Elegir proyecto">
+          {pr.items.map((p, i) => (
+            <button type="button" className="proj__dot" key={p.slug} aria-label={`Ver ${p.client}`} />
+          ))}
+          <span className="proj__hint" aria-hidden="true">Deslizá</span>
+        </div>
       </div>
     </section>
   );

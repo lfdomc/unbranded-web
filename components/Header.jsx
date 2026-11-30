@@ -32,7 +32,16 @@ export default function Header() {
       <div className="nav__bar">
         <a className="nav__logo" href="/" aria-label={`${site.site.name}, inicio`}>
           <img
-            className="nav__logo-img"
+            className="nav__logo-img nav__logo-img--dark"
+            src={site.brand.logoDark}
+            alt=""
+            aria-hidden="true"
+            width={site.brand.logoWidth}
+            height={site.brand.logoHeight}
+            decoding="async"
+          />
+          <img
+            className="nav__logo-img nav__logo-img--light"
             src={site.brand.logo}
             alt={site.brand.logoAlt}
             width={site.brand.logoWidth}
@@ -60,23 +69,38 @@ export default function Header() {
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           onClick={() => setOpen((v) => !v)}
         >
-          {Array.from({ length: 9 }).map((_, i) => <span key={i} />)}
+          <span className="nav__toggle-label" aria-hidden="true">{open ? "Cerrar" : "Menú"}</span>
+          <span className="nav__toggle-icon" aria-hidden="true"><i /><i /></span>
         </button>
       </div>
 
-      <div id="menu-movil" className="nav__overlay" hidden={!open}>
-        <nav aria-label="Menú">
-          <ol>
+      {/* Menú móvil: panel menta que se abre en círculo desde el botón */}
+      <div id="menu-movil" className="menu" aria-hidden={!open} inert={!open}>
+        <nav className="menu__nav" aria-label="Menú">
+          <ul>
             {site.nav.map((l, i) => (
               <li key={l.href} style={{ "--i": i }}>
-                <a href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+                <a href={l.href} onClick={() => setOpen(false)}>
+                  <span className="menu__label">{l.label}</span>
+                  {l.desc ? <span className="menu__desc">{l.desc}</span> : null}
+                  <span className="menu__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                  </span>
+                </a>
               </li>
             ))}
-          </ol>
+          </ul>
         </nav>
-        <a className="btn" href={waLink(site.contact.defaultMessage)} target="_blank" rel="noopener">
-          {site.ctas.talk}
-        </a>
+
+        <div className="menu__card" style={{ "--i": site.nav.length }}>
+          <p className="menu__card-title">¿Tu marca tiene algo que decir?</p>
+          <a className="menu__wa" href={waLink(site.contact.defaultMessage)} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+            <span>{site.ctas.talk} por WhatsApp</span>
+            <span className="menu__wa-num">{site.contact.whatsappDisplay}</span>
+          </a>
+        </div>
+
+        <p className="menu__footer" aria-hidden="true">{site.footer.line}</p>
       </div>
     </header>
   );

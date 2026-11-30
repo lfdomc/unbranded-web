@@ -69,19 +69,23 @@
   "nav": [
     {
       "label": "Servicios",
-      "href": "/#servicios"
+      "href": "/#servicios",
+      "desc": "Estrategia, producción, redes y pauta"
     },
     {
       "label": "Proyectos",
-      "href": "/#proyectos"
+      "href": "/#proyectos",
+      "desc": "Obra reciente para marcas que venden"
     },
     {
       "label": "Intelligence",
-      "href": "/#intelligence"
+      "href": "/#intelligence",
+      "desc": "Del anuncio a la venta, sin adivinar"
     },
     {
       "label": "Planes",
-      "href": "/#planes"
+      "href": "/#planes",
+      "desc": "Presencia, Crecimiento y Performance"
     }
   ],
   "ctas": {
