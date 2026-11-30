@@ -4,6 +4,7 @@ import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { site, waLink, bgAttrs } from "@/lib/site";
 import Device, { GEOMETRY } from "./Device";
+import Floaters from "./Floaters";
 import "./Services.css";
 
 const sv = site.services;
@@ -156,21 +157,35 @@ export default function Services() {
       };
     });
 
-    // Móvil: parallax en tres planos por servicio. Atrás el nombre gigante
-    // corre en sentido contrario, al medio el aparato flota y gira apenas,
-    // adelante los entregables vuelan más rápido. Sin pins: liviano.
+    // Móvil: parallax multi-plano con recorridos grandes (estilo editorial).
+    // Atrás: nombre gigante que cruza la pantalla. Medio: el aparato sube,
+    // gira y crece. Adelante: objetos de redes por los bordes, cada uno a su
+    // velocidad (hasta 2.4x), girando; las píldoras entran desde los costados.
     mm.add("(prefers-reduced-motion: no-preference) and (max-width: 899px)", () => {
       gsap.utils.toArray(".svc__panel", el).forEach((p, i) => {
         const dir = i % 2 ? -1 : 1;
-        const st = { trigger: p, start: "top bottom", end: "bottom top", scrub: 0.6 };
-        gsap.fromTo(p.querySelector(".svc__ghost"), { xPercent: 8 * dir }, { xPercent: -38 * dir, ease: "none", scrollTrigger: st });
-        gsap.fromTo(p.querySelector(".svc__device"), { yPercent: 14, rotation: -4 * dir, scale: 0.92 }, { yPercent: -10, rotation: 3 * dir, scale: 1.04, ease: "none", scrollTrigger: { ...st } });
+        const full = { trigger: p, start: "top bottom", end: "bottom top", scrub: 0.5 };
+        gsap.fromTo(p.querySelector(".svc__ghost"), { xPercent: 30 * dir }, { xPercent: -70 * dir, ease: "none", scrollTrigger: full });
+        gsap.fromTo(p.querySelector(".svc__device"),
+          { y: 140, rotation: -12 * dir, scale: 0.78 },
+          { y: -110, rotation: 9 * dir, scale: 1.08, ease: "none", scrollTrigger: { ...full } });
         p.querySelectorAll(".svc__chip").forEach((c, k) => {
+          const side = k % 2 ? -1 : 1;
           const speed = Number(c.dataset.speed || 1);
-          gsap.fromTo(c, { yPercent: 140 * speed, rotation: (k % 2 ? 10 : -10) * dir }, { yPercent: -160 * speed, rotation: (k % 2 ? -6 : 6) * dir, ease: "none", scrollTrigger: { ...st } });
+          gsap.fromTo(c, { x: () => side * window.innerWidth * 0.7, rotation: side * 28 },
+            { x: 0, rotation: side * -5, ease: "power2.out", scrollTrigger: { trigger: p, start: "top 95%", end: "top 20%", scrub: 0.6 } });
+          gsap.fromTo(c, { y: 160 * speed }, { y: -180 * speed, ease: "none", scrollTrigger: { ...full } });
         });
-        gsap.fromTo(p.querySelectorAll(".svc__content > *"), { y: 28, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.07,
+        p.querySelectorAll(".floater").forEach((f) => {
+          const speed = Number(f.dataset.speed || 1);
+          const rot = Number(f.dataset.rot || 0);
+          const vh = () => window.innerHeight;
+          gsap.fromTo(f,
+            { y: () => vh() * 0.45 * speed, rotation: -rot, xPercent: rot > 0 ? -30 : 30 },
+            { y: () => -vh() * 0.5 * speed, rotation: rot, xPercent: 0, ease: "none", scrollTrigger: { ...full, invalidateOnRefresh: true } });
+        });
+        gsap.fromTo(p.querySelectorAll(".svc__content > *"), { y: 40, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.08,
           scrollTrigger: { trigger: p.querySelector(".svc__content"), start: "top 85%" },
         });
       });
@@ -221,6 +236,7 @@ export default function Services() {
                   </Link>
                 </div>
               </div>
+              <Floaters seed={i} />
               <div className="svc__scene">
                 {/* Plano de atrás (solo móvil): el nombre gigante */}
                 <span className="svc__ghost" aria-hidden="true">{it.name}</span>

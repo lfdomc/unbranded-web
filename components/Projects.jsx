@@ -60,50 +60,69 @@ export default function Projects() {
 
       return () => wrap.classList.remove("is-pinned");
     });
-    // Móvil: mazo de tarjetas que se pasan con el dedo. La activa queda al
-    // frente; las vecinas se asoman más chicas y giradas. La imagen de la
-    // activa se abre con el corte vertical.
-    mm.add("(max-width: 899px)", () => {
+    // Móvil con movimiento: la sección se fija y el scroll vertical desliza
+    // las fichas a la derecha; al llegar a la última, sigue bajando.
+    mm.add("(prefers-reduced-motion: no-preference) and (max-width: 899px)", () => {
       gsap.set(el.querySelectorAll(".proj__reveal, .proj__media, .proj__visual, .proj__track"), { clearProps: "all" });
+      const wrap = el.querySelector(".proj__wrap");
       const track = el.querySelector(".proj__track");
       const cards = gsap.utils.toArray(".proj__card", el);
-      const dots = gsap.utils.toArray(".proj__dot", el);
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      track.classList.add("is-deck");
-      let raf = 0;
-      const update = () => {
-        raf = 0;
-        const tr = track.getBoundingClientRect();
-        const center = tr.left + tr.width / 2;
-        let best = 0;
-        let bestD = Infinity;
-        cards.forEach((c, i) => {
+      wrap.classList.add("is-pinned-m");
+      const dist = () => Math.max(0, track.scrollWidth - wrap.clientWidth);
+      const tilt = () => {
+        const center = window.innerWidth / 2;
+        cards.forEach((c) => {
           const r = c.getBoundingClientRect();
           const d = (r.left + r.width / 2 - center) / r.width;
           const a = Math.min(1, Math.abs(d));
-          if (!reduce) {
-            c.style.transform = `scale(${(1 - a * 0.1).toFixed(3)}) rotate(${(d * -5).toFixed(2)}deg) translateY(${(a * 18).toFixed(1)}px)`;
-            c.style.opacity = String((1 - a * 0.45).toFixed(3));
-          }
-          if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+          c.style.transform = `rotate(${(d * -6).toFixed(2)}deg) scale(${(1 - a * 0.12).toFixed(3)}) translateY(${(a * 20).toFixed(1)}px)`;
         });
-        cards.forEach((c, i) => c.classList.toggle("is-active", i === best));
-        dots.forEach((d, i) => d.classList.toggle("is-active", i === best));
       };
-      const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-      track.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll);
-      update();
-      const go = (i) => cards[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "center", block: "nearest" });
-      const handlers = dots.map((d, i) => { const h = () => go(i); d.addEventListener("click", h); return h; });
+      const tween = gsap.to(track, {
+        x: () => -dist(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: wrap,
+          start: "top top",
+          end: () => `+=${dist() * 1.15}`,
+          pin: true,
+          scrub: 0.6,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: tilt,
+          onRefresh: tilt,
+        },
+        onUpdate: tilt,
+      });
+      cards.forEach((card) => {
+        gsap.fromTo(card.querySelector(".proj__media"), { clipPath: "inset(0% 49% 0% 49% round 12px)" }, {
+          clipPath: "inset(0% 0% 0% 0% round 12px)", ease: "none",
+          scrollTrigger: { trigger: card, containerAnimation: tween, start: "left 100%", end: "left 35%", scrub: true },
+        });
+        gsap.fromTo(card.querySelector(".proj__visual"), { scale: 1.3 }, {
+          scale: 1, ease: "none",
+          scrollTrigger: { trigger: card, containerAnimation: tween, start: "left right", end: "right left", scrub: true },
+        });
+        gsap.fromTo(card.querySelectorAll(".proj__reveal"), { y: 30, opacity: 0 }, {
+          y: 0, opacity: 1, stagger: 0.1, ease: "none",
+          scrollTrigger: { trigger: card, containerAnimation: tween, start: "left 80%", end: "left 40%", scrub: true },
+        });
+      });
+      gsap.to(el.querySelector(".proj__progress span"), {
+        scaleX: 1, ease: "none",
+        scrollTrigger: { trigger: wrap, start: "top top", end: () => `+=${dist() * 1.15}`, scrub: true },
+      });
+      tilt();
       return () => {
-        track.classList.remove("is-deck");
-        track.removeEventListener("scroll", onScroll);
-        window.removeEventListener("resize", onScroll);
-        dots.forEach((d, i) => d.removeEventListener("click", handlers[i]));
-        cards.forEach((c) => { c.style.transform = ""; c.style.opacity = ""; c.classList.remove("is-active"); });
-        if (raf) cancelAnimationFrame(raf);
+        wrap.classList.remove("is-pinned-m");
+        cards.forEach((c) => { c.style.transform = ""; });
       };
+    });
+
+    // Móvil con movimiento reducido: mazo deslizable con el dedo.
+    mm.add("(prefers-reduced-motion: reduce) and (max-width: 899px)", () => {
+      el.querySelector(".proj__track").classList.add("is-deck");
+      return () => el.querySelector(".proj__track").classList.remove("is-deck");
     });
     return () => mm.revert();
   }, []);

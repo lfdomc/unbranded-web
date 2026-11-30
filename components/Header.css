@@ -220,3 +220,21 @@
 .menu-open .wa-float { opacity: 0; pointer-events: none; transform: scale(0.6); }
 .menu__wa span:first-child { white-space: nowrap; }
 .menu__wa-num { white-space: nowrap; }
+
+/* Menú compacto: entra completo en pantallas bajas y el número no se corta */
+.menu { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); height: 100dvh; }
+.menu__nav a { padding: clamp(0.55rem, 1.6dvh, 1.05rem) 0 clamp(0.6rem, 1.7dvh, 1.1rem); }
+.menu__label { font-size: clamp(1.8rem, min(10.5vw, 6dvh), 3.4rem); }
+.menu__desc { font-size: clamp(0.74rem, 1.7dvh, 0.85rem); margin-top: 0.2rem; }
+.menu__arrow { width: clamp(36px, 5dvh, 44px); height: clamp(36px, 5dvh, 44px); }
+.menu__nav { margin-bottom: clamp(1rem, 3dvh, 2rem); }
+.menu__card { padding: clamp(0.85rem, 2dvh, 1.25rem); }
+.menu__card-title { font-size: clamp(1.05rem, 2.6dvh, 1.35rem); margin-bottom: clamp(0.6rem, 1.6dvh, 1rem); }
+.menu__wa {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: clamp(0.7rem, 1.8dvh, 0.95rem) 1rem;
+}
+.menu__wa-num { font-size: 0.85rem; }
+.menu__footer { margin-top: clamp(0.5rem, 1.5dvh, 1rem); }
