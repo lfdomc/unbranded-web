@@ -27,14 +27,11 @@ const KINDS = {
 };
 
 // [tipo, left %, top %, velocidad, giro, profundidad]
+// Pocos objetos: acompañan al objeto principal sin desordenar la imagen.
 const BASE = [
-  ["heart", -4, 4, 2.2, 28, "near"],
-  ["comment", 70, 2, 1.1, -14, "mid"],
-  ["lens", 84, 38, 0.6, 40, "far"],
-  ["cursor", 2, 46, 1.6, -22, "mid"],
-  ["likes", 66, 76, 2.4, 12, "near"],
-  ["hash", -3, 80, 0.7, -30, "far"],
-  ["play", 86, 62, 2.0, 24, "near"],
+  ["heart", -3, 6, 2.2, 22, "near"],
+  ["lens", 84, 44, 0.8, 30, "far"],
+  ["likes", 64, 80, 1.6, 10, "mid"],
 ];
 const ORDER = Object.keys(KINDS);
 

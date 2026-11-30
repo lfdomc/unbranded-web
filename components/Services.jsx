@@ -169,19 +169,21 @@ export default function Services() {
         gsap.fromTo(p.querySelector(".svc__device"),
           { y: 50, rotation: -10 * dir, scale: 0.8 },
           { y: -40, rotation: 7 * dir, scale: 1.06, ease: "none", scrollTrigger: { ...full } });
-        // Todo lo que flota vive dentro de la imagen y entra desde los costados.
-        const enter = { trigger: p, start: "top 95%", end: "top 25%", scrub: 0.6 };
-        p.querySelectorAll(".svc__chip").forEach((c, k) => {
-          const side = k % 2 ? 1 : -1;
-          gsap.fromTo(c, { x: () => side * window.innerWidth * 0.75, rotation: side * 24 },
-            { x: 0, rotation: side * -4, ease: "power2.out", scrollTrigger: { ...enter, invalidateOnRefresh: true } });
-        });
-        p.querySelectorAll(".floater").forEach((f) => {
-          const speed = Number(f.dataset.speed || 1);
-          const rot = Number(f.dataset.rot || 0);
-          const side = parseFloat(f.style.left) < 50 ? -1 : 1;
-          gsap.fromTo(f, { x: () => side * window.innerWidth * (0.35 + speed * 0.2), rotation: -rot * 1.5 },
-            { x: 0, rotation: rot, ease: "power2.out", scrollTrigger: { ...enter, end: `top ${10 + speed * 10}%`, invalidateOnRefresh: true } });
+        // Primero se ve solo el aparato; después los objetos pequeños se le unen
+        // desde los costados, cada uno con su propio retraso y velocidad.
+        const join = (node, i, side) => {
+          const startAt = 72 - i * 9;   // empiezan más tarde que el aparato, escalonados
+          const endAt = startAt - 34 + i * 4;
+          gsap.fromTo(node,
+            { x: () => side * window.innerWidth * 0.8, rotation: side * 30, opacity: 0 },
+            { x: 0, rotation: side * -4, opacity: 1, ease: "power3.out",
+              scrollTrigger: { trigger: p, start: `top ${startAt}%`, end: `top ${endAt}%`, scrub: 0.7, invalidateOnRefresh: true } });
+        };
+        const extras = [...p.querySelectorAll(".floater"), ...p.querySelectorAll(".svc__chip")];
+        extras.forEach((node, k) => {
+          const left = parseFloat(node.style.left);
+          const side = Number.isNaN(left) ? (k % 2 ? 1 : -1) : left < 50 ? -1 : 1;
+          join(node, k, side);
         });
         // Pausa de lectura: cuando el servicio completo está en pantalla, el scroll se detiene un momento.
         ScrollTrigger.create({ trigger: p, start: "bottom bottom", end: "+=55%", pin: true, pinSpacing: true, anticipatePin: 1 });
@@ -245,8 +247,8 @@ export default function Services() {
                   <Device name={it.device} mode="display" />
                 </div>
                 {/* Plano de adelante (solo móvil): entregables flotando */}
-                {it.deliverables.slice(0, 3).map((d, k) => (
-                  <span className={`svc__chip svc__chip--${k}`} data-speed={[1.4, 0.9, 1.8][k]} aria-hidden="true" key={d}>{d}</span>
+                {it.deliverables.slice(0, 2).map((d, k) => (
+                  <span className={`svc__chip svc__chip--${k}`} data-speed={[1.4, 0.9][k]} aria-hidden="true" key={d}>{d}</span>
                 ))}
               </div>
             </article>
