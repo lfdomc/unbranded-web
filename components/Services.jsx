@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { gsap } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { site, waLink, bgAttrs } from "@/lib/site";
 import Device, { GEOMETRY } from "./Device";
 import Floaters from "./Floaters";
@@ -167,23 +167,24 @@ export default function Services() {
         const full = { trigger: p, start: "top bottom", end: "bottom top", scrub: 0.5 };
         gsap.fromTo(p.querySelector(".svc__ghost"), { xPercent: 30 * dir }, { xPercent: -70 * dir, ease: "none", scrollTrigger: full });
         gsap.fromTo(p.querySelector(".svc__device"),
-          { y: 140, rotation: -12 * dir, scale: 0.78 },
-          { y: -110, rotation: 9 * dir, scale: 1.08, ease: "none", scrollTrigger: { ...full } });
+          { y: 50, rotation: -10 * dir, scale: 0.8 },
+          { y: -40, rotation: 7 * dir, scale: 1.06, ease: "none", scrollTrigger: { ...full } });
+        // Todo lo que flota vive dentro de la imagen y entra desde los costados.
+        const enter = { trigger: p, start: "top 95%", end: "top 25%", scrub: 0.6 };
         p.querySelectorAll(".svc__chip").forEach((c, k) => {
-          const side = k % 2 ? -1 : 1;
-          const speed = Number(c.dataset.speed || 1);
-          gsap.fromTo(c, { x: () => side * window.innerWidth * 0.7, rotation: side * 28 },
-            { x: 0, rotation: side * -5, ease: "power2.out", scrollTrigger: { trigger: p, start: "top 95%", end: "top 20%", scrub: 0.6 } });
-          gsap.fromTo(c, { y: 160 * speed }, { y: -180 * speed, ease: "none", scrollTrigger: { ...full } });
+          const side = k % 2 ? 1 : -1;
+          gsap.fromTo(c, { x: () => side * window.innerWidth * 0.75, rotation: side * 24 },
+            { x: 0, rotation: side * -4, ease: "power2.out", scrollTrigger: { ...enter, invalidateOnRefresh: true } });
         });
         p.querySelectorAll(".floater").forEach((f) => {
           const speed = Number(f.dataset.speed || 1);
           const rot = Number(f.dataset.rot || 0);
-          const vh = () => window.innerHeight;
-          gsap.fromTo(f,
-            { y: () => vh() * 0.45 * speed, rotation: -rot, xPercent: rot > 0 ? -30 : 30 },
-            { y: () => -vh() * 0.5 * speed, rotation: rot, xPercent: 0, ease: "none", scrollTrigger: { ...full, invalidateOnRefresh: true } });
+          const side = parseFloat(f.style.left) < 50 ? -1 : 1;
+          gsap.fromTo(f, { x: () => side * window.innerWidth * (0.35 + speed * 0.2), rotation: -rot * 1.5 },
+            { x: 0, rotation: rot, ease: "power2.out", scrollTrigger: { ...enter, end: `top ${10 + speed * 10}%`, invalidateOnRefresh: true } });
         });
+        // Pausa de lectura: cuando el servicio completo está en pantalla, el scroll se detiene un momento.
+        ScrollTrigger.create({ trigger: p, start: "bottom bottom", end: "+=55%", pin: true, pinSpacing: true, anticipatePin: 1 });
         gsap.fromTo(p.querySelectorAll(".svc__content > *"), { y: 40, opacity: 0 }, {
           y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.08,
           scrollTrigger: { trigger: p.querySelector(".svc__content"), start: "top 85%" },
@@ -236,8 +237,8 @@ export default function Services() {
                   </Link>
                 </div>
               </div>
-              <Floaters seed={i} />
               <div className="svc__scene">
+                <Floaters seed={i} />
                 {/* Plano de atrás (solo móvil): el nombre gigante */}
                 <span className="svc__ghost" aria-hidden="true">{it.name}</span>
                 <div className={`svc__device svc__device--${it.device}`}>

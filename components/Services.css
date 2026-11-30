@@ -157,7 +157,7 @@
 @media (max-width: 899px) {
   .svc__panel { overflow: clip; padding: 0; gap: 0; border: 0; margin-inline: calc(var(--pad) * -1); }
   .svc__panel .svc__content { padding: 0 1.25rem 2.75rem; position: relative; z-index: 2; }
-  .svc__scene { z-index: 1; }
+  .svc__scene { z-index: 1; overflow: clip; }
   .svc__scene {
     display: block;
     position: relative;

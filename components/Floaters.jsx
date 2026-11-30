@@ -28,16 +28,13 @@ const KINDS = {
 
 // [tipo, left %, top %, velocidad, giro, profundidad]
 const BASE = [
-  ["heart", -5, 4, 2.2, 28, "near"],
-  ["comment", 70, 8, 1.1, -14, "mid"],
-  ["lens", 84, 30, 0.6, 40, "far"],
-  ["cursor", 2, 34, 1.6, -22, "mid"],
-  ["likes", 74, 50, 2.4, 12, "near"],
-  ["hash", -4, 62, 0.7, -30, "far"],
-  ["stars", 68, 74, 1.4, -8, "mid"],
-  ["play", 86, 90, 2.0, 24, "near"],
-  ["badge", -2, 88, 0.9, 18, "far"],
-  ["views", -6, 18, 1.9, -10, "near"],
+  ["heart", -4, 4, 2.2, 28, "near"],
+  ["comment", 70, 2, 1.1, -14, "mid"],
+  ["lens", 84, 38, 0.6, 40, "far"],
+  ["cursor", 2, 46, 1.6, -22, "mid"],
+  ["likes", 66, 76, 2.4, 12, "near"],
+  ["hash", -3, 80, 0.7, -30, "far"],
+  ["play", 86, 62, 2.0, 24, "near"],
 ];
 const ORDER = Object.keys(KINDS);
 
