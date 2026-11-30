@@ -86,8 +86,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin-bottom: clamp(3rem, 8vh, 5rem);
 }
 
+/* Titulares principales: League Spartan Black (900) */
+.headline,
 .section__title {
-  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  font-family: var(--f-headline);
+  font-weight: 900;
+  font-style: normal;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+.section__title {
+  font-size: clamp(2.4rem, 5.6vw, 5.4rem);
 }
 
 .sr-only {
@@ -193,7 +202,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   line-height: 0.8;
   color: var(--c-accent);
 }
-.notfound h1 { font-size: clamp(2rem, 4vw, 3.5rem); max-width: 18ch; }
+.notfound h1 { font-family: var(--f-headline); font-weight: 900; letter-spacing: -0.03em; font-size: clamp(2rem, 4vw, 3.5rem); max-width: 18ch; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -209,3 +218,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .section__head { margin-bottom: 2rem; gap: 0.9rem; }
   .section__title { font-size: clamp(2.3rem, 10vw, 3rem); }
 }
+
+/* Titulares principales de secciones y tarjetas en League Spartan Black */
+.svc__name, .proj__title, .plan__name, .closing__title, .spage__title, .plan__count, .notfound__code {
+  font-family: var(--f-headline);
+  font-weight: 900;
+  font-style: normal;
+  letter-spacing: -0.03em;
+}
+.svc__name, .plan__name, .spage__title { line-height: 0.95; }
+.closing__line:nth-child(2) { font-style: normal; }

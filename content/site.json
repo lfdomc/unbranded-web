@@ -57,7 +57,8 @@
       },
       "fonts": {
         "display": "'Bodoni Moda Variable', 'Bodoni 72', Didot, serif",
-        "body": "'Archivo Variable', 'Helvetica Neue', Arial, sans-serif"
+        "body": "'Archivo Variable', 'Helvetica Neue', Arial, sans-serif",
+        "headline": "'League Spartan', 'Arial Black', 'Helvetica Neue', sans-serif"
       }
     },
     "motion": {
@@ -98,8 +99,8 @@
       "object": "none"
     },
     "titleLines": [
-      "Unbranded",
-      "Unmatched."
+      "UNBRANDED",
+      "UNMATCHED."
     ],
     "subtitle": "Estrategia, creatividad y performance para marcas que se niegan a parecerse a otras.",
     "pillars": [
@@ -490,5 +491,12 @@
     "line": "Unbranded, Unmatched.",
     "credit": "Created by Auromtec",
     "creditUrl": "https://www.auromtec.com/"
+  },
+  "brand": {
+    "logo": "/brand/unbranded-logo.webp",
+    "logoDark": "/brand/unbranded-logo-dark.webp",
+    "logoWidth": 792,
+    "logoHeight": 100,
+    "logoAlt": "Unbranded"
   }
 }

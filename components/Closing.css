@@ -70,7 +70,7 @@
 .closing__title { font-size: clamp(3rem, 9vw, 9rem); line-height: 0.98; letter-spacing: -0.035em; }
 .closing__line { display: block; overflow: hidden; padding-bottom: 0.08em; }
 .closing__line-inner { display: inline-block; }
-.closing__line:nth-child(2) { font-style: italic; }
+.closing__line:nth-child(2) { font-style: normal; color: var(--c-accent-ink); opacity: 0.85; }
 
 .closing__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; }
 .closing__phone { font-weight: 600; font-variant-numeric: tabular-nums; border-bottom: 1px solid currentColor; padding-bottom: 0.15rem; }

@@ -31,9 +31,15 @@ export default function Header() {
     <header className={`nav ${scrolled ? "nav--scrolled" : ""} ${open ? "nav--open" : ""}`}>
       <div className="nav__bar">
         <a className="nav__logo" href="/" aria-label={`${site.site.name}, inicio`}>
-          <span className="nav__logo-mark" aria-hidden />
-          <span className="nav__logo-word">Unbranded</span>
-          <span className="nav__logo-sub">Media &amp; Marketing</span>
+          <img
+            className="nav__logo-img"
+            src={site.brand.logo}
+            alt={site.brand.logoAlt}
+            width={site.brand.logoWidth}
+            height={site.brand.logoHeight}
+            decoding="async"
+            fetchPriority="high"
+          />
         </a>
 
         <nav className="nav__links" aria-label="Principal">

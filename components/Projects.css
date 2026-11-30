@@ -74,7 +74,7 @@
 .proj__tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .proj__tags li { font-size: 0.78rem; padding: 0.3rem 0.7rem; border: 1px solid var(--c-border); }
 .proj__card--cta .btn { justify-self: start; }
-.proj__card--cta .proj__title { font-style: italic; }
+
 
 .proj__progress {
   display: none;

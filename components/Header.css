@@ -19,31 +19,19 @@
 }
 
 .nav__logo {
-  display: grid;
-  grid-template-columns: auto auto;
-  grid-template-rows: auto auto;
-  column-gap: 0.6rem;
+  display: flex;
   align-items: center;
-  line-height: 1;
   margin-right: auto;
+  line-height: 0;
 }
-.nav__logo-mark {
-  grid-row: span 2;
-  width: 3px; height: 1.9rem;
-  background: var(--c-accent);
-  animation: caret 1.1s steps(1) infinite;
+/* Logo original de Unbranded (archivo gráfico: conserva su lettering y espaciado) */
+.nav__logo-img {
+  display: block;
+  width: auto;
+  height: clamp(18px, 1.9vw, 24px);
+  transition: opacity 250ms var(--ease-out);
 }
-@keyframes caret { 50% { opacity: 0; } }
-.nav__logo-word {
-  font-family: var(--f-display);
-  font-size: 1.35rem;
-  letter-spacing: -0.01em;
-}
-.nav__logo-sub {
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  color: var(--c-ink-muted);
-}
+.nav__logo:hover .nav__logo-img { opacity: 0.8; }
 
 .nav__links {
   display: flex;

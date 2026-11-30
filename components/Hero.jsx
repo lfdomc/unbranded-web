@@ -37,7 +37,7 @@ export default function Hero() {
   const ref = useRef(null);
   let n = 0;
   const titleChars = h.titleLines.flatMap((line, li) =>
-    Array.from(line.replace(/ /g, "")).map((ch) => ({ ch, italic: li === 1 }))
+    Array.from(line.replace(/ /g, "")).map((ch) => ({ ch, accent: li === 1 }))
   );
 
   useEffect(() => {
@@ -124,7 +124,7 @@ export default function Hero() {
         const word = chars.map((c) => c.textContent);
         morph.forEach((span, i) => {
           if (i < word.length) {
-            tl.set(span, { textContent: word[i], fontStyle: "italic" }, at - 0.02);
+            tl.set(span, { textContent: word[i], color: "var(--c-ink)" }, at - 0.02);
           }
         });
         const used = morph.slice(0, word.length);
@@ -157,7 +157,7 @@ export default function Hero() {
         gsap.set(title, { clearProps: "opacity,visibility" });
         morph.forEach((span, i) => {
           span.textContent = titleChars[i].ch;
-          span.style.fontStyle = titleChars[i].italic ? "italic" : "normal";
+          span.style.color = titleChars[i].accent ? "var(--c-accent)" : "";
         });
       };
     });
@@ -204,7 +204,7 @@ export default function Hero() {
       <div className="hero__stage" aria-hidden="true">
         {h.pillars.map((p) => (
           <span className="hero__stage-word display" key={p}>
-            {Array.from(p).map((ch, i) => <span className="hero__tchar" key={i}>{ch}</span>)}
+            {Array.from(p.toUpperCase()).map((ch, i) => <span className="hero__tchar" key={i}>{ch}</span>)}
           </span>
         ))}
       </div>
@@ -212,7 +212,7 @@ export default function Hero() {
       {/* Piezas móviles: las letras del nombre que viajan y forman cada palabra. */}
       <div className="hero__morph display" aria-hidden="true">
         {titleChars.map((c, i) => (
-          <span className="hero__mchar" key={i} style={{ fontStyle: c.italic ? "italic" : "normal" }}>{c.ch}</span>
+          <span className="hero__mchar" key={i} style={{ color: c.accent ? "var(--c-accent)" : undefined }}>{c.ch}</span>
         ))}
         <span className="hero__stage-line" />
       </div>

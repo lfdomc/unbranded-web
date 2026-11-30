@@ -1,6 +1,7 @@
 import "@fontsource-variable/bodoni-moda";
 import "@fontsource-variable/bodoni-moda/wght-italic.css";
 import "@fontsource-variable/archivo";
+import "@fontsource/league-spartan/latin-900.css";
 import "./globals.css";
 
 import { site, absoluteUrl } from "@/lib/site";
@@ -63,7 +64,7 @@ function themeCss() {
   const vars = Object.entries(colors)
     .map(([k, v]) => `--c-${k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}:${v};`)
     .join("");
-  return `:root{${vars}--f-display:${fonts.display};--f-body:${fonts.body};}`;
+  return `:root{${vars}--f-display:${fonts.display};--f-body:${fonts.body};--f-headline:${fonts.headline || fonts.display};}`;
 }
 
 export default function RootLayout({ children }) {
@@ -72,6 +73,7 @@ export default function RootLayout({ children }) {
     <html lang={s.lang} className="no-js" suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
+        <link rel="preload" as="image" href={site.brand.logo} type="image/webp" />
         <script
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.replace('no-js','js')",
