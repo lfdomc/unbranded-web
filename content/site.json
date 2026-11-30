@@ -5,27 +5,96 @@
     "url": "https://unbranded-media-marketing.vercel.app",
     "lang": "es",
     "locale": "es_CR",
-    "title": "Unbranded Media & Marketing | Estrategia, producción audiovisual y publicidad digital en Costa Rica",
-    "titleTemplate": "%s | Unbranded Media & Marketing",
-    "description": "Agencia de estrategia digital, producción audiovisual, redes sociales y publicidad en Meta, TikTok y Google Ads en Costa Rica. Con Unbranded Intelligence ves qué anuncio termina en venta.",
+    "title": "Agencia de marketing digital en Costa Rica, EE. UU. y LATAM",
+    "titleTemplate": "%s | Unbranded",
+    "description": "Agencia de marketing digital en Costa Rica para marcas en Costa Rica, EE. UU. y Latinoamérica: estrategia, reels, redes sociales y pauta que termina en venta.",
     "keywords": [
+      "agencia de marketing digital",
       "agencia de marketing Costa Rica",
-      "estrategia digital",
-      "producción audiovisual",
+      "agencia de publicidad Costa Rica",
+      "marketing digital Costa Rica",
+      "agencia de marketing hispano Estados Unidos",
+      "marketing para negocios latinos en Estados Unidos",
+      "agencia de marketing Latinoamérica",
       "manejo de redes sociales",
-      "publicidad en Meta Ads",
-      "Google Ads Costa Rica",
-      "TikTok Ads",
-      "agencia creativa",
+      "producción audiovisual",
       "reels para marcas",
+      "publicidad en Meta Ads",
+      "Google Ads",
+      "TikTok Ads",
+      "estrategia digital",
+      "agencia creativa",
       "trazabilidad de ventas"
     ],
     "ogImage": "/og-image.jpg",
     "ogImageAlt": "Unbranded Media & Marketing. Unbranded, Unmatched.",
     "themeColor": "#07090B",
-    "areaServed": "Costa Rica",
+    "areaServed": [
+      "Costa Rica",
+      "Estados Unidos",
+      "Latinoamérica"
+    ],
     "foundingCountry": "CR",
-    "googleAnalyticsId": ""
+    "countriesServed": [
+      {
+        "code": "CR",
+        "name": "Costa Rica"
+      },
+      {
+        "code": "US",
+        "name": "Estados Unidos"
+      },
+      {
+        "code": "PA",
+        "name": "Panamá"
+      },
+      {
+        "code": "NI",
+        "name": "Nicaragua"
+      },
+      {
+        "code": "GT",
+        "name": "Guatemala"
+      },
+      {
+        "code": "SV",
+        "name": "El Salvador"
+      },
+      {
+        "code": "HN",
+        "name": "Honduras"
+      },
+      {
+        "code": "MX",
+        "name": "México"
+      },
+      {
+        "code": "CO",
+        "name": "Colombia"
+      },
+      {
+        "code": "DO",
+        "name": "República Dominicana"
+      },
+      {
+        "code": "PE",
+        "name": "Perú"
+      },
+      {
+        "code": "EC",
+        "name": "Ecuador"
+      },
+      {
+        "code": "CL",
+        "name": "Chile"
+      }
+    ],
+    "hreflang": [
+      "es",
+      "es-CR",
+      "es-US",
+      "es-419"
+    ]
   },
   "contact": {
     "whatsapp": "50683031289",
@@ -114,7 +183,8 @@
       "Intelligence"
     ],
     "aside": "Agencia de marketing en Costa Rica. Pensamos la estrategia, producimos la imagen y medimos qué anuncio termina en venta.",
-    "waMessage": "Hola Unbranded, quiero hablar de mi marca."
+    "waMessage": "Hola Unbranded, quiero hablar de mi marca.",
+    "kicker": "Agencia de marketing digital en Costa Rica, Estados Unidos y Latinoamérica"
   },
   "manifesto": {
     "id": "manifiesto",
@@ -150,12 +220,23 @@
           "Plan de campaña",
           "Calendario de contenido"
         ],
-        "seoTitle": "Estrategia digital para marcas en Costa Rica",
-        "seoDescription": "Definimos audiencias, mensajes y canales para tu marca, con plan de campaña y calendario. Agencia de estrategia digital en Costa Rica.",
+        "seoTitle": "Estrategia digital para marcas",
+        "seoDescription": "Definimos audiencias, mensajes y canales para tu marca, con plan de campaña y calendario. Estrategia digital desde Costa Rica para toda Latinoamérica.",
         "waMessage": "Hola Unbranded, quiero una estrategia digital para mi marca.",
         "illustration": "pen",
         "device": "monitor",
-        "tone": "dark"
+        "tone": "dark",
+        "audience": "Marcas que publican sin un plan claro, negocios que van a lanzar un producto o empresas que quieren ordenar su comunicación antes de invertir en pauta.",
+        "faq": [
+          {
+            "q": "¿Qué incluye una estrategia digital?",
+            "a": "Definición de audiencias, mensajes clave por audiencia, selección de canales, plan de campaña y calendario de contenido listo para ejecutar."
+          },
+          {
+            "q": "¿Cuánto tarda?",
+            "a": "Depende del tamaño de la marca. Te damos el plazo exacto al conocer tu caso por WhatsApp."
+          }
+        ]
       },
       {
         "slug": "produccion-audiovisual",
@@ -169,12 +250,23 @@
           "Fotografía",
           "Edición y entrega por formato"
         ],
-        "seoTitle": "Producción audiovisual y reels para marcas en Costa Rica",
-        "seoDescription": "Ideación, rodaje y edición de reels, fotografía y video para redes sociales y campañas publicitarias en Costa Rica.",
+        "seoTitle": "Producción audiovisual y reels para marcas",
+        "seoDescription": "Ideación, rodaje y edición de reels, fotografía y video para redes y campañas. Producción en Costa Rica para marcas de la región.",
         "waMessage": "Hola Unbranded, quiero cotizar producción audiovisual.",
         "illustration": "camera",
         "device": "cinema",
-        "tone": "light-gray"
+        "tone": "light-gray",
+        "audience": "Marcas que necesitan reels, fotografía o video de calidad para redes y campañas, sin armar un equipo de producción propio.",
+        "faq": [
+          {
+            "q": "¿Hacen reels para Instagram y TikTok?",
+            "a": "Sí. Ideamos, grabamos y editamos reels en formato vertical, pensados para el canal donde se van a ver."
+          },
+          {
+            "q": "¿Se encargan del guion?",
+            "a": "Sí. La ideación y el guion son parte del servicio, antes del día de producción."
+          }
+        ]
       },
       {
         "slug": "redes-sociales-y-diseno",
@@ -188,12 +280,23 @@
           "Línea gráfica",
           "Programación de publicaciones"
         ],
-        "seoTitle": "Manejo de redes sociales y diseño gráfico en Costa Rica",
-        "seoDescription": "Diseño de posts, carruseles e historias, copywriting y programación de publicaciones para marcas en Costa Rica.",
+        "seoTitle": "Manejo de redes sociales y diseño",
+        "seoDescription": "Diseño de posts, carruseles e historias, copywriting y programación de publicaciones para marcas en Costa Rica, EE. UU. y Latinoamérica.",
         "waMessage": "Hola Unbranded, quiero ayuda con mis redes sociales.",
         "illustration": "phone",
         "device": "phone",
-        "tone": "deep-green"
+        "tone": "deep-green",
+        "audience": "Negocios que quieren publicar con constancia y una línea visual reconocible sin dedicarle horas cada semana.",
+        "faq": [
+          {
+            "q": "¿Qué redes sociales manejan?",
+            "a": "Principalmente Instagram, Facebook y TikTok, según dónde está tu público."
+          },
+          {
+            "q": "¿Ustedes programan las publicaciones?",
+            "a": "Sí. Diseñamos, escribimos el copy y dejamos todo programado según el calendario."
+          }
+        ]
       },
       {
         "slug": "publicidad-digital",
@@ -207,12 +310,23 @@
           "Optimización continua",
           "Enfoque en generación de leads"
         ],
-        "seoTitle": "Publicidad en Meta Ads, TikTok Ads y Google Ads en Costa Rica",
-        "seoDescription": "Creación y optimización de anuncios en Meta, TikTok y Google Ads (SEM) enfocados en generar consultas para tu negocio en Costa Rica.",
+        "seoTitle": "Publicidad en Meta, TikTok y Google Ads",
+        "seoDescription": "Campañas en Meta, TikTok y Google Ads (SEM) enfocadas en consultas reales, para marcas en Costa Rica, Estados Unidos y Latinoamérica.",
         "waMessage": "Hola Unbranded, quiero pautar en redes y Google.",
         "illustration": "megaphone",
         "device": "tv",
-        "tone": "graphite"
+        "tone": "graphite",
+        "audience": "Marcas que quieren consultas y ventas de clientes reales, no solo alcance, en Meta, TikTok o Google.",
+        "faq": [
+          {
+            "q": "¿La inversión en anuncios está incluida?",
+            "a": "No. Gestionamos y optimizamos las campañas; la inversión en pauta se cotiza aparte según tus objetivos."
+          },
+          {
+            "q": "¿Trabajan Google Ads (SEM)?",
+            "a": "Sí. Creamos y optimizamos campañas de búsqueda en Google Ads además de Meta y TikTok."
+          }
+        ]
       },
       {
         "slug": "unbranded-intelligence",
@@ -225,12 +339,23 @@
           "Seguimiento hasta CRM",
           "Recomendaciones de pauta"
         ],
-        "seoTitle": "Unbranded Intelligence: trazabilidad de anuncios a ventas",
-        "seoDescription": "Seguimiento de anuncios hasta la venta: tableros de inversión, consultas y ventas registradas en CRM para decidir qué anuncios financiar.",
+        "seoTitle": "Trazabilidad de anuncios a ventas",
+        "seoDescription": "Unbranded Intelligence: tableros de inversión, consultas y ventas en CRM para saber qué anuncio vende y cuál financiar.",
         "waMessage": "Hola Unbranded, quiero saber más de Unbranded Intelligence.",
         "illustration": "chart",
         "device": "laptop",
-        "tone": "light-mint"
+        "tone": "light-mint",
+        "audience": "Empresas que invierten en pauta y quieren saber qué anuncio termina en una venta registrada.",
+        "faq": [
+          {
+            "q": "¿Necesito un CRM?",
+            "a": "Para ligar consultas con ventas registradas sí se necesita un CRM o un registro de ventas. Te ayudamos a conectarlo."
+          },
+          {
+            "q": "¿Qué tan exacta es la atribución?",
+            "a": "Depende de las integraciones disponibles y de la calidad de los datos. Te mostramos qué se puede medir antes de empezar."
+          }
+        ]
       }
     ]
   },
@@ -502,5 +627,120 @@
     "logoWidth": 792,
     "logoHeight": 100,
     "logoAlt": "Unbranded"
+  },
+  "seo": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "googleSiteVerification": "",
+    "bingSiteVerification": "",
+    "trackWhatsappAsLead": true
+  },
+  "regions": {
+    "basePath": "/agencia-marketing",
+    "title": "Dónde trabajamos",
+    "items": [
+      {
+        "slug": "costa-rica",
+        "country": "CR",
+        "name": "Costa Rica",
+        "hreflang": "es-CR",
+        "seoTitle": "Agencia de marketing digital en Costa Rica",
+        "seoDescription": "Agencia de marketing digital en Costa Rica: estrategia, reels y video, redes sociales y pauta en Meta, TikTok y Google Ads medida hasta la venta.",
+        "h1": "Agencia de marketing digital en Costa Rica",
+        "intro": "Somos una agencia costarricense. Producimos en el país, conocemos cómo compra el público tico y trabajamos con marcas que venden en tienda, por WhatsApp y en línea.",
+        "points": [
+          {
+            "title": "Producción local",
+            "text": "Días de rodaje en todo el país para reels, fotografía y video, sin traer equipos de afuera."
+          },
+          {
+            "title": "WhatsApp como canal de venta",
+            "text": "Campañas pensadas para generar conversaciones por WhatsApp, el canal donde la mayoría de clientes en Costa Rica pregunta y compra."
+          },
+          {
+            "title": "Pauta con presupuesto claro",
+            "text": "Meta, TikTok y Google Ads con la inversión cotizada aparte y reportes mensuales de consultas y ventas."
+          }
+        ],
+        "faq": [
+          {
+            "q": "¿Trabajan con negocios fuera de San José?",
+            "a": "Sí. Atendemos marcas en todo Costa Rica y coordinamos los días de producción donde está el negocio."
+          },
+          {
+            "q": "¿Cuánto cuesta una agencia de marketing en Costa Rica?",
+            "a": "Depende del plan y de la inversión en pauta, que se cotiza aparte. Escribinos por WhatsApp y te recomendamos el plan que encaja con tu marca."
+          }
+        ]
+      },
+      {
+        "slug": "estados-unidos",
+        "country": "US",
+        "name": "Estados Unidos",
+        "hreflang": "es-US",
+        "seoTitle": "Agencia de marketing hispano en Estados Unidos",
+        "seoDescription": "Marketing en español para negocios latinos en EE. UU.: estrategia, contenido, redes sociales y anuncios en Meta, TikTok y Google Ads para el público hispano.",
+        "h1": "Marketing en español para el público hispano en Estados Unidos",
+        "intro": "Ayudamos a negocios latinos y a marcas que le hablan al público hispano en Estados Unidos a comunicarse en su idioma y con su cultura, desde Costa Rica y en tu zona horaria.",
+        "points": [
+          {
+            "title": "Mensajes con acento latino",
+            "text": "Copy y contenido en español natural, pensado para la comunidad hispana y no traducido palabra por palabra."
+          },
+          {
+            "title": "Pauta segmentada en EE. UU.",
+            "text": "Campañas en Meta, TikTok y Google Ads dirigidas por ciudad, idioma e intereses del público hispano."
+          },
+          {
+            "title": "Equipo cercano, costo eficiente",
+            "text": "Trabajamos desde Costa Rica, con horario compatible con Estados Unidos y comunicación directa por WhatsApp."
+          }
+        ],
+        "faq": [
+          {
+            "q": "¿Pueden manejar campañas para ciudades específicas de Estados Unidos?",
+            "a": "Sí. Segmentamos la pauta por ciudad, estado, idioma e intereses para llegar al público hispano de tu zona."
+          },
+          {
+            "q": "¿Cómo coordinan si están en Costa Rica?",
+            "a": "Por videollamada y WhatsApp, en horario compatible con Estados Unidos. La producción se coordina según dónde esté tu negocio."
+          }
+        ]
+      },
+      {
+        "slug": "latinoamerica",
+        "country": "419",
+        "name": "Latinoamérica",
+        "hreflang": "es-419",
+        "seoTitle": "Agencia de marketing digital para Latinoamérica",
+        "seoDescription": "Agencia de marketing digital para Centroamérica y Latinoamérica: estrategia regional, contenido en español, redes y pauta en Meta, TikTok y Google Ads.",
+        "h1": "Agencia de marketing digital para Latinoamérica",
+        "intro": "Desde Costa Rica acompañamos a marcas de Centroamérica, el Caribe y Sudamérica que quieren crecer en uno o varios países con la misma voz.",
+        "points": [
+          {
+            "title": "Una marca, varios países",
+            "text": "Estrategia regional con mensajes adaptados a cada mercado sin perder la identidad de la marca."
+          },
+          {
+            "title": "Español que suena local",
+            "text": "Copy y contenido que respetan las expresiones de cada país."
+          },
+          {
+            "title": "Resultados comparables",
+            "text": "Con Unbranded Intelligence ves qué país, campaña y anuncio genera consultas y ventas."
+          }
+        ],
+        "faq": [
+          {
+            "q": "¿En qué países trabajan?",
+            "a": "Trabajamos con marcas en Costa Rica, Estados Unidos y Latinoamérica, incluyendo Centroamérica, México, el Caribe y Sudamérica."
+          },
+          {
+            "q": "¿Pueden pautar en varios países a la vez?",
+            "a": "Sí. Armamos campañas por país dentro de la misma cuenta y comparamos resultados para decidir dónde invertir más."
+          }
+        ]
+      }
+    ]
   }
 }

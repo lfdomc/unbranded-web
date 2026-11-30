@@ -1,4 +1,7 @@
 import { homeLd, JsonLd } from "@/lib/jsonld";
+import { languageAlternates } from "@/lib/site";
+
+export const metadata = { alternates: { canonical: "/", languages: languageAlternates("/") } };
 import Hero from "@/components/Hero";
 import Manifesto from "@/components/Manifesto";
 import Services from "@/components/Services";

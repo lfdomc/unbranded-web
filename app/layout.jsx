@@ -4,15 +4,17 @@ import "@fontsource-variable/archivo";
 import "@fontsource/league-spartan/latin-900.css";
 import "./globals.css";
 
-import { site, absoluteUrl } from "@/lib/site";
+import { site, absoluteUrl, languageAlternates } from "@/lib/site";
 import { organizationLd, JsonLd } from "@/lib/jsonld";
 import ArtBackground from "@/components/ArtBackground";
 import Header from "@/components/Header";
 import SideIndex from "@/components/SideIndex";
 import SmoothScroll from "@/components/SmoothScroll";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import Analytics from "@/components/Analytics";
 
 const s = site.site;
+const seo = site.seo || {};
 
 export const metadata = {
   metadataBase: new URL(s.url),
@@ -23,10 +25,15 @@ export const metadata = {
   authors: [{ name: s.name }],
   creator: s.name,
   publisher: s.name,
-  alternates: { canonical: "/", languages: { "es-CR": "/", "x-default": "/" } },
+  alternates: { canonical: "/", languages: languageAlternates("/") },
+  verification: {
+    ...(seo.googleSiteVerification ? { google: seo.googleSiteVerification } : {}),
+    ...(seo.bingSiteVerification ? { other: { "msvalidate.01": seo.bingSiteVerification } } : {}),
+  },
   openGraph: {
     type: "website",
     locale: s.locale,
+    alternateLocale: ["es_US", "es_MX", "es_PA", "es_CO", "en_US"],
     url: "/",
     siteName: s.name,
     title: s.title,
@@ -68,7 +75,8 @@ function themeCss() {
 }
 
 export default function RootLayout({ children }) {
-  const ga = s.googleAnalyticsId;
+  const ga = seo.googleAnalyticsId;
+  const gtm = seo.googleTagManagerId;
   return (
     <html lang={s.lang} className="no-js" suppressHydrationWarning>
       <head>
@@ -79,12 +87,19 @@ export default function RootLayout({ children }) {
             __html: "document.documentElement.classList.replace('no-js','js')",
           }}
         />
+        {gtm ? (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`,
+            }}
+          />
+        ) : null}
         {ga ? (
           <>
             <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />
             <script
               dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}');`,
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}',{send_page_view:true});`,
               }}
             />
           </>
@@ -92,6 +107,11 @@ export default function RootLayout({ children }) {
         <JsonLd data={organizationLd()} />
       </head>
       <body>
+        {gtm ? (
+          <noscript>
+            <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} title="gtm" />
+          </noscript>
+        ) : null}
         <a className="skip-link" href="#contenido">Saltar al contenido</a>
         <ArtBackground />
         <Header />
@@ -99,6 +119,7 @@ export default function RootLayout({ children }) {
         <SmoothScroll enabled={site.design.motion.smoothScroll} />
         <main id="contenido">{children}</main>
         <WhatsAppFloat />
+        <Analytics enabled={Boolean(ga || gtm)} />
       </body>
     </html>
   );

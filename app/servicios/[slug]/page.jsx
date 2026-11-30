@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { site, waLink, absoluteUrl } from "@/lib/site";
+import { site, waLink, absoluteUrl, regionPath, languageAlternates } from "@/lib/site";
 import { serviceLd, JsonLd } from "@/lib/jsonld";
 import Device from "@/components/Device";
 import ServiceReveal from "@/components/ServiceReveal";
 import Footer from "@/components/Footer";
 import "./service.css";
+import "../../agencia-marketing/[slug]/region.css";
 
 export const dynamicParams = false;
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }) {
   return {
     title: svc.seoTitle,
     description: svc.seoDescription,
-    alternates: { canonical: path },
+    alternates: { canonical: path, languages: languageAlternates(path) },
     openGraph: {
       type: "website",
       url: path,
@@ -83,6 +84,34 @@ export default async function ServicePage({ params }) {
             <div className={`spage__ill spage__ill--${svc.device}`}><Device name={svc.device} mode="display" title={`Ilustración: ${svc.name}`} /></div>
           </div>
         </ServiceReveal>
+
+        {svc.audience ? (
+          <section className="spage__block" aria-labelledby="para-quien">
+            <h2 id="para-quien" className="spage__h2">Para quién es</h2>
+            <p className="lead">{svc.audience}</p>
+          </section>
+        ) : null}
+
+        {svc.faq ? (
+          <section className="spage__block" aria-labelledby="faq-svc">
+            <h2 id="faq-svc" className="spage__h2">Preguntas sobre {svc.name.toLowerCase()}</h2>
+            {svc.faq.map((f) => (
+              <details key={f.q} className="region__faq-item">
+                <summary><h3>{f.q}</h3></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
+        ) : null}
+
+        <nav className="spage__block" aria-label="Regiones">
+          <h2 className="spage__h2">{svc.name} para</h2>
+          <ul className="spage__regions">
+            {site.regions.items.map((r) => (
+              <li key={r.slug}><Link href={regionPath(r.slug)}>{r.name}</Link></li>
+            ))}
+          </ul>
+        </nav>
 
         <section className="spage__others" aria-labelledby="otros">
           <h2 id="otros" className="spage__h2">Otros servicios</h2>

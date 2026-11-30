@@ -182,7 +182,7 @@ export default function Hero() {
     <section ref={ref} id={h.id} className="hero" {...bgAttrs(h)}>
       <div className="hero__inner">
         <h1 className="hero__h1">
-          <span className="hero__kicker">{site.site.name}, agencia creativa en {site.site.areaServed}</span>
+          <span className="hero__kicker">{h.kicker}</span>
           <span className="sr-only">{h.titleLines.join(" ")}</span>
           <span className="hero__title display">{h.titleLines.map(splitLine)}</span>
         </h1>

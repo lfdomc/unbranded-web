@@ -51,3 +51,8 @@
   .spage__body .spage__ill { max-width: 240px; order: -1; }
   .spage__others a { grid-template-columns: 1fr; }
 }
+
+.spage__block { display: grid; gap: 1.25rem; margin-top: clamp(3rem, 8vh, 5rem); }
+.spage__regions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.spage__regions a { display: inline-block; padding: 0.7rem 1.1rem; border: 1px solid var(--c-border); }
+.spage__regions a:hover { border-color: var(--c-accent); color: var(--c-accent); }

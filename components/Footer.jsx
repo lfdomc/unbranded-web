@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, waLink, socialLinks } from "@/lib/site";
+import { site, waLink, socialLinks, regionPath } from "@/lib/site";
 import "./Footer.css";
 
 export default function Footer() {
@@ -19,6 +19,15 @@ export default function Footer() {
           </ul>
         </nav>
 
+        <nav className="foot__col" aria-label="Regiones">
+          <h2 className="foot__h">Dónde trabajamos</h2>
+          <ul>
+            {site.regions.items.map((r) => (
+              <li key={r.slug}><Link href={regionPath(r.slug)}>{r.seoTitle}</Link></li>
+            ))}
+          </ul>
+        </nav>
+
         <div className="foot__col">
           <h2 className="foot__h">Contacto</h2>
           <ul>
@@ -27,7 +36,7 @@ export default function Footer() {
             {social.map((s) => (
               <li key={s.name}><a href={s.url} target="_blank" rel="noopener me">{s.name}</a></li>
             ))}
-            <li>{site.site.areaServed}</li>
+            <li>{site.site.areaServed.join(" · ")}</li>
           </ul>
         </div>
       </div>

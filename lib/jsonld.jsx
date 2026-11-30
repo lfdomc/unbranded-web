@@ -1,4 +1,4 @@
-import { site, absoluteUrl, socialLinks } from "@/lib/site";
+import { site, absoluteUrl, socialLinks, regionPath } from "@/lib/site";
 
 const orgId = absoluteUrl("/#organizacion");
 
@@ -18,8 +18,11 @@ export function organizationLd() {
         image: absoluteUrl(s.ogImage),
         description: s.description,
         slogan: "Unbranded, Unmatched.",
-        areaServed: { "@type": "Country", name: s.areaServed },
+        areaServed: areaServed(),
         address: { "@type": "PostalAddress", addressCountry: s.foundingCountry },
+        foundingLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressCountry: s.foundingCountry } },
+        availableLanguage: ["es", "en"],
+        priceRange: "$$",
         telephone: `+${c.whatsapp}`,
         ...(c.email ? { email: c.email } : {}),
         sameAs: socialLinks().map((l) => l.url),
@@ -27,7 +30,8 @@ export function organizationLd() {
           "@type": "ContactPoint",
           telephone: `+${c.whatsapp}`,
           contactType: "sales",
-          availableLanguage: ["es"],
+          availableLanguage: ["es", "en"],
+          areaServed: (s.countriesServed || []).map((c) => c.code),
           url: `https://wa.me/${c.whatsapp}`,
         },
         knowsAbout: site.services.items.map((i) => i.name),
@@ -54,6 +58,64 @@ export function organizationLd() {
   };
 }
 
+function areaServed() {
+  const list = (site.site.countriesServed || []).map((c) => ({ "@type": "Country", name: c.name, identifier: c.code }));
+  return [...list, { "@type": "Place", name: "Latinoamérica" }];
+}
+
+function faqLd(items) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+export function regionLd(region) {
+  const url = absoluteUrl(regionPath(region.slug));
+  const where = region.country === "419"
+    ? { "@type": "Place", name: region.name }
+    : { "@type": "Country", name: region.name, identifier: region.country };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#pagina`,
+        url,
+        name: region.seoTitle,
+        description: region.seoDescription,
+        inLanguage: region.hreflang,
+        isPartOf: { "@id": absoluteUrl("/#sitio") },
+        about: { "@id": orgId },
+      },
+      {
+        "@type": "Service",
+        name: `Marketing digital en ${region.name}`,
+        serviceType: "Agencia de marketing digital",
+        provider: { "@id": orgId },
+        areaServed: where,
+        availableLanguage: "es",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Servicios",
+          itemListElement: site.services.items.map((svc) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: svc.name, url: absoluteUrl(`/servicios/${svc.slug}/`) },
+          })),
+        },
+      },
+      faqLd(region.faq),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: region.name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
 export function homeLd() {
   return {
     "@context": "https://schema.org",
@@ -68,14 +130,7 @@ export function homeLd() {
           name: svc.name,
         })),
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: site.faq.items.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
+      faqLd(site.faq.items),
     ],
   };
 }
@@ -93,7 +148,8 @@ export function serviceLd(svc) {
         description: svc.description,
         url,
         provider: { "@id": orgId },
-        areaServed: { "@type": "Country", name: site.site.areaServed },
+        areaServed: areaServed(),
+        ...(svc.audience ? { audience: { "@type": "Audience", audienceType: svc.audience } } : {}),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: `Entregables de ${svc.name}`,
@@ -103,6 +159,7 @@ export function serviceLd(svc) {
           })),
         },
       },
+      ...(svc.faq ? [faqLd(svc.faq)] : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

@@ -228,3 +228,28 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .svc__name, .plan__name, .spage__title { line-height: 0.95; }
 .closing__line:nth-child(2) { font-style: normal; }
+
+/* Cortina de navegación entre secciones lejanas */
+.nav-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  background: var(--c-accent);
+  color: #101216;
+  visibility: hidden;
+  clip-path: inset(100% 0 0 0);
+  pointer-events: none;
+}
+.nav-curtain__label {
+  font-family: var(--f-headline);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 9vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.nav-curtain__line { width: min(30vw, 220px); height: 3px; background: #101216; transform-origin: left; }
